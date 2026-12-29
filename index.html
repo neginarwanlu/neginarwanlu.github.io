@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Reliable Flood Surrogates for Comparing Mitigation Designs · Negin Arvanloo</title>
-<meta name="description" content="Reliable Flood Surrogates for Comparing Mitigation Designs. Spatial flood-depth prediction and uncertainty assessment for floodplain-reconnection designs under unfamiliar hydraulic conditions. Proposed doctoral research by Negin Arvanloo.">
+<title>Predicting the Effects of Floodplain Reconnection with Hydraulic Surrogates · Negin Arvanloo</title>
+<meta name="description" content="Predicting the Effects of Floodplain Reconnection with Hydraulic Surrogates. Spatial flood-depth prediction and uncertainty assessment for floodplain-reconnection designs under unfamiliar hydraulic conditions. Proposed doctoral research by Negin Arvanloo.">
 <meta name="author" content="Negin Arvanloo">
 <script>
 /* ===== Links between the two sites =====
@@ -776,6 +776,151 @@ a.inline-link:hover { border-color: var(--accent); }
 .sim-frame .vctl { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(18,43,57,.85); color: #fff; cursor: pointer; display: grid; place-items: center; }
 .sim-frame .vctl svg { width: 14px; height: 14px; }
 .sim-frame .vctl:hover { background: var(--accent); }
+
+/* eight-phase roadmap */
+.h1-long { font-size: clamp(31px, 5.2vw, 81px); line-height: .94; }
+.mainq-sm { font-size: clamp(19px, 1.9vw, 27px); line-height: 1.28; }
+.wflow { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 26px; }
+.wflow li { position: relative; }
+.wflow li + li::before { content: "→"; position: absolute; left: -21px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 16px; }
+.wflow a { display: grid; row-gap: 8px; align-content: start; height: 100%; padding: 16px; border: 1px solid var(--line); border-top: 3px solid var(--ink); text-decoration: none; transition: border-color .2s, background .2s; }
+.wflow a:hover, .wflow a:focus-visible { border-color: var(--accent); background: var(--tint); }
+.wflow li:last-child a { border-top-color: var(--accent); }
+.wflow small { font: 400 12px/1.2 var(--text); color: var(--mute); }
+.wflow b { font: 600 15.5px/1.35 var(--text); }
+.phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--col-gap); }
+.phase, .pprev-li { display: contents; }
+.ptab { order: 1; appearance: none; text-align: left; cursor: pointer; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--ink); padding: 16px; display: grid; grid-template-columns: 1fr auto; row-gap: 12px; align-content: start; min-height: 158px; font-family: var(--text); transition: border-color .2s, background .2s; }
+.ptab .pn { font: 500 34px/1 var(--display); letter-spacing: -.03em; }
+.ptab .pst { align-self: start; font: 500 12px/1 var(--text); color: var(--mute); padding: 5px 8px; border: 1px solid var(--line); border-radius: 999px; }
+.pst.now { color: #fff; background: var(--accent); border-color: var(--accent); }
+.ptab .pt { grid-column: 1 / -1; grid-row: 2; font: 600 16.5px/1.3 var(--text); }
+.ptab .pm { display: none; }
+.phase.main .ptab { border-top-color: var(--accent); }
+.phase.main .pn { color: var(--accent); }
+.ptab:hover, .ptab:focus-visible { border-color: var(--accent); background: var(--tint); }
+.ptab:focus-visible, .acard:focus-visible, .archidx button:focus-visible, .ad-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ptab[aria-expanded="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.ptab[aria-expanded="true"] .pn { color: #8FD3D9; }
+.ptab[aria-expanded="true"] .pst:not(.now) { color: #CFE6E9; border-color: rgba(255,255,255,.3); }
+.pprev { order: 2; grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1.4fr 1.4fr; gap: var(--col-gap); padding: 16px 20px; min-height: 104px; background: var(--tint); }
+.pprev small, .pp-cols h4, .pp-cols dt, .arch-wrap h4, .adlg h4 { font: 600 13px/1.3 var(--text); color: var(--accent); }
+.pprev p { margin: 4px 0 0; font: 400 15.5px/1.5 var(--text); }
+.ppanel { order: 3; grid-column: 1 / -1; min-width: 0; scroll-margin-top: 76px; border: 1px solid var(--ink); }
+.ppanel[hidden] { display: none; }
+.pp-in { padding: clamp(18px, 2.6vw, 36px); display: grid; grid-template-columns: minmax(0,1fr); row-gap: 28px; }
+.pp-in > p { margin: 0; max-width: 80ch; font-size: 16.5px; line-height: 1.65; }
+.pp-head h3 { margin: 8px 0 10px; font: 600 clamp(22px, 2.2vw, 31px)/1.12 var(--display); letter-spacing: -.02em; }
+.pp-head p { margin: 0; max-width: 72ch; font-size: 17px; line-height: 1.6; }
+.pp-head .lab { color: var(--accent); }
+.pp-cols { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 24px clamp(24px, 4vw, 56px); }
+.pp-cols h4, .arch-wrap h4 { margin: 0 0 10px; }
+.ptasks { list-style: none; margin: 0; padding: 0; display: grid; row-gap: 9px; }
+.ptasks li { position: relative; padding-left: 18px; font-size: 16px; line-height: 1.55; }
+.ptasks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.pp-cols dl { margin: 0; }
+.pp-cols dd { margin: 3px 0 14px; font-size: 15.5px; line-height: 1.5; }
+.pp-in > .pcheck { max-width: none; display: grid; grid-template-columns: 13rem minmax(0,1fr); column-gap: 20px; padding: 16px 18px; background: var(--tint); font-size: 16px; line-height: 1.55; }
+.acards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--col-gap); }
+.acards li { display: grid; }
+.acard { appearance: none; cursor: pointer; text-align: left; font-family: var(--text); color: var(--ink); background: var(--bg); border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; transition: border-color .2s, background .2s; }
+.acard b { font: 600 18px/1.25 var(--text); }
+.acard.base { border: 2px solid var(--accent); }
+.acard:hover, .acard:focus-visible { border-color: var(--accent); background: var(--tint); }
+.achip { display: inline-block; font: 500 12px/1.3 var(--text); color: var(--mute); border: 1px solid var(--line); border-radius: 12px; padding: 4px 9px; background: var(--bg); }
+.acard.base .achip, .achip.base { color: #fff; background: var(--accent); border-color: var(--accent); }
+.arole { font: 400 14.5px/1.45 var(--text); color: var(--mute); }
+.aprev { display: grid; grid-template-rows: 1fr; font: 400 14.5px/1.5 var(--text); }
+.aprev > span { overflow: hidden; min-height: 0; }
+.aopen { margin-top: auto; display: inline-flex; align-items: center; gap: 7px; font: 600 13.5px/1 var(--text); color: var(--accent); padding-top: 4px; }
+.aopen svg { width: 12px; height: 12px; }
+@media (hover: hover) and (min-width: 901px) {
+  .aprev { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s var(--ease), opacity .25s; }
+  .acard:hover .aprev, .acard:focus-visible .aprev { grid-template-rows: 1fr; opacity: 1; }
+}
+.figcap { margin: 10px 0 0; font: 400 14px/1.5 var(--text); color: var(--ink); max-width: 90ch; }
+.pp-in > .figcap { font-size: 14px; margin-top: -14px; }
+.hw543 .figcap span { display: block; margin-top: 4px; color: var(--mute); }
+.pfig { min-width: 0; }
+.eqn { margin: 0 0 18px; padding: 14px 18px; background: var(--tint); border-left: 3px solid var(--accent); font: 500 clamp(16px, 1.5vw, 20px)/1.4 var(--text); }
+.pilot { display: grid; grid-template-columns: 7rem repeat(3, minmax(0,1fr)); gap: 8px; }
+.pilot > span { font: 500 14px/1.35 var(--text); }
+.pilot .ph { padding-bottom: 2px; align-self: end; }
+.pilot .pr { align-self: center; }
+.pilot .pc { border: 1px solid var(--accent); padding: 14px 12px; background: var(--tint); font-weight: 600; }
+.pilot .pc.b { border-color: var(--ink); background: var(--bg); }
+.pilot .pc i { display: block; font-style: normal; font-weight: 400; color: var(--accent); }
+.tm { width: 100%; border-collapse: collapse; table-layout: fixed; font: 400 15.5px/1.45 var(--text); }
+.tm caption { text-align: left; padding-bottom: 8px; color: var(--accent); font-weight: 600; font-size: 13px; }
+.tm th, .tm td { border: 1px solid var(--line); padding: 14px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+.tm thead td { border: 0; }
+.tm th { font-weight: 600; }
+.tm .hot { background: var(--accent); color: #fff; font-weight: 600; border-color: var(--accent); }
+.archidx { scroll-margin-top: 80px; }
+.archidx ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: var(--col-gap); }
+.archidx button { appearance: none; width: 100%; height: 100%; cursor: pointer; text-align: left; font-family: var(--text); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); padding: 12px 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.6fr) auto; column-gap: 14px; align-items: baseline; }
+.archidx b { font: 600 15.5px/1.35 var(--text); }
+.archidx button span { font: 400 14px/1.4 var(--text); color: var(--mute); }
+.archidx small { font: 400 13px/1.3 var(--text); white-space: nowrap; }
+.archidx button:hover b { color: var(--accent); }
+.adlg { width: min(980px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 48px); padding: 0; border: 0; color: var(--ink); background: var(--bg); overflow: auto; overscroll-behavior: contain; }
+.adlg::backdrop { background: rgba(18,43,57,.62); }
+.ad-in { padding: 0 clamp(18px, 3vw, 40px) 32px; }
+.ad-head { position: sticky; top: 0; z-index: 2; background: var(--bg); display: flex; justify-content: space-between; gap: 16px; padding: 22px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.ad-head h3 { margin: 6px 0 10px; font: 600 clamp(24px, 2.6vw, 36px)/1.05 var(--display); letter-spacing: -.02em; }
+.ad-x { appearance: none; flex: none; width: 44px; height: 44px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 400 26px/1 var(--text); cursor: pointer; }
+.ad-x:hover { background: var(--ink); color: #fff; }
+.adlg h4 { margin: 24px 0 8px; }
+.adlg p { margin: 0 0 8px; font-size: 16px; line-height: 1.6; max-width: 78ch; }
+.adlg p.figcap { font-size: 14px; margin-top: 10px; }
+.aflow { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); gap: 14px; align-items: center; font: 600 15px/1.35 var(--text); }
+.aflow ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.aflow li, .aflow b, .aflow em { display: block; padding: 14px; border: 1px solid var(--ink); font-style: normal; font-weight: 600; }
+.aflow li { font-weight: 500; padding: 11px 14px; }
+.aflow b { background: var(--ink); color: #fff; }
+.aflow em { border-color: var(--accent); background: var(--tint); }
+.fa { color: var(--accent); font-size: 18px; text-align: center; }
+.asub { margin-top: 22px; padding: 2px 18px 12px; border-left: 3px solid var(--accent); background: var(--tint); }
+.asub h4 { margin-top: 14px; }
+.adrefs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.5; }
+.adrefs a { color: var(--accent); overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .wflow { grid-template-columns: 1fr; gap: 24px; }
+  .wflow li + li::before { content: "↓"; left: 16px; top: -12px; }
+  .phases { display: block; border-top: 1px solid var(--ink); }
+  .phase { display: block; border-bottom: 1px solid var(--line); }
+  .pprev-li { display: none; }
+  .ptab { width: 100%; min-height: 0; border: 0; padding: 16px 0; grid-template-columns: 2rem minmax(0,1fr) 18px; column-gap: 10px; row-gap: 8px; align-items: start; }
+  .ptab .pn { font-size: 26px; }
+  .ptab .pt { grid-column: 2; grid-row: 1; padding-top: 3px; }
+  .ptab .pst { grid-column: 2; justify-self: start; }
+  .ptab .pm { display: block; grid-column: 3; grid-row: 1; margin-top: 5px; }
+  .ptab[aria-expanded="true"] { background: none; color: var(--ink); }
+  .ptab[aria-expanded="true"] .pn { color: var(--accent); }
+  .ptab[aria-expanded="true"] .pst:not(.now) { color: var(--mute); border-color: var(--line); }
+  .ptab[aria-expanded="true"] .pm::after { transform: rotate(0deg); }
+  .ppanel { border: 0; scroll-margin-top: 150px; }
+  .pp-in { padding: 4px 0 28px; }
+  .pp-head h3, .pp-head .lab { display: none; }
+  .pp-cols { grid-template-columns: minmax(0,1fr); }
+  .pp-in > .pcheck { grid-template-columns: 1fr; row-gap: 4px; }
+  .pfig .scroll-x .fig-wide, .hw543 .fig-wide { min-width: 760px; }
+  .unet-svg { min-width: 760px; }
+  .archidx ul { grid-template-columns: minmax(0,1fr); }
+  .aflow { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .fa { transform: rotate(90deg); justify-self: center; }
+}
+@media (max-width: 560px) {
+  .pilot { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+  .pilot .ph:first-child { display: none; }
+  .pilot .pr { grid-column: 1 / -1; margin-top: 6px; }
+  .pilot .pc { padding: 10px 8px; }
+  .tm { font-size: 14px; } .tm th, .tm td { padding: 9px 8px; hyphens: auto; }
+  .archidx button { grid-template-columns: minmax(0,1fr) auto; row-gap: 2px; }
+  .archidx button span { grid-column: 1 / -1; grid-row: 2; }
+  .adlg { width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .aprev, .ptab, .acard { transition: none !important; } }
 </style>
 </head><body>
 
@@ -889,8 +1034,8 @@ a.inline-link:hover { border-color: var(--accent); }
 
 <div class="title-row grid">
   <span class="lab eyebrow" style="--d:0ms">Proposed doctoral research</span>
-  <h1 class="display"><span class="ln" style="--d:80ms">When can fast</span><span class="ln" style="--d:160ms">flood models</span><span class="ln" style="--d:240ms">be <em>trusted?</em></span></h1>
-  <p class="rtitle" style="--d:320ms">Reliable Flood Surrogates for Comparing Mitigation Designs</p>
+  <h1 class="display h1-long"><span class="ln" style="--d:80ms">Predicting the effects of</span> <span class="ln" style="--d:160ms">floodplain reconnection</span> <span class="ln" style="--d:240ms">with <em>hydraulic surrogates</em></span></h1>
+  <p class="rtitle" style="--d:320ms">When can fast flood models be trusted?</p>
   <p class="subt" style="--d:380ms">Spatial flood-depth prediction and uncertainty assessment for floodplain-reconnection designs under unfamiliar hydraulic conditions.</p>
   <div class="byline" style="--d:420ms"><span class="lab">Negin Arvanloo</span><span class="lab mute">Water and Hydraulic Engineering · University of Tehran</span><span class="lab mute">Proposed doctoral research</span></div>
 </div>
@@ -916,7 +1061,7 @@ a.inline-link:hover { border-color: var(--accent); }
     </div>
   </div>
   <div class="themes">
-    <div><span class="lab mute">Research theme</span><b>Reliable flood surrogates</b></div>
+    <div><span class="lab mute">Research theme</span><b>Effects of floodplain reconnection, predicted with hydraulic surrogates</b></div>
     <div><span class="lab mute">Intended use</span><b>Evidence-based comparison and screening of flood-mitigation alternatives.</b></div>
   </div>
   <ul class="notes">
@@ -1065,7 +1210,7 @@ a.inline-link:hover { border-color: var(--accent); }
         <span class="badge">Initial run · under evaluation</span>
         <button class="vctl" type="button" id="simctl" aria-label="Pause animation"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2 V12 M10 2 V12" stroke="currentColor" stroke-width="2.2"/></svg></button>
       </div>
-      <figcaption class="long"><b>Initial HEC-RAS 2D simulation of the Highwood case study.</b> Water spreading from the channel across the floodplain in an early model run.<span>The model is still being evaluated; this animation is not a validated flood result.</span></figcaption>
+      <figcaption class="long"><b>Initial HEC-RAS 2D simulation of the Highwood case study.</b> Water spreading from the channel across the floodplain in an early model run.<span>The model is still being evaluated; this animation is not a validated flood result.</span><span class="meta">Source: HEC-RAS 2D, Highwood model · status: preliminary run, under evaluation</span></figcaption>
     </figure>
     <figure class="anim">
       <svg class="fig" viewBox="0 0 440 200" role="img" aria-label="Progress pathway: prepared data and geometry, completed; initial hydraulic simulations, completed but not yet validated; reference-model evaluation, ongoing; surrogate and reliability experiments, proposed.">
@@ -1088,12 +1233,29 @@ a.inline-link:hover { border-color: var(--accent); }
       </svg>
     </figure>
   </div>
+  <figure class="wide anim hw543" id="highway-543">
+  <div class="scroll-x"><svg class="fig fig-wide" viewBox="0 0 1000 312" role="img" aria-label="Schematic comparison at Highway 543 for survey cross-sections 528 and 529. A solid line shows the channel as represented in the terrain model and a dashed line shows a surveyed bed. Shapes are illustrative and carry no values.">
+<g transform="translate(20 0)"><text class="t-name" x="0" y="26">Cross-section 528</text>
+<path class="st thin ln" d="M0 60 H440 M0 110 H440 M0 160 H440 M0 210 H440"/><path class="st thin" d="M0 44 V226 H440"/>
+<path d="M150 134 C 175 172, 205 192, 235 190 C 262 188, 285 160, 302 134 Z" fill="rgba(176,122,58,.18)"/>
+<path class="st d" pathLength="1" style="--d:200ms;stroke-width:1.8" d="M6 82 C 50 84, 90 92, 120 104 C 136 112, 142 134, 150 134 H302 C 312 134, 318 112, 334 104 C 366 92, 400 86, 434 84"/>
+<path class="pop" style="--d:900ms;fill:none;stroke:#B07A3A;stroke-width:1.8;stroke-dasharray:6 4" d="M112 100 C 136 112, 142 124, 150 134 C 175 172, 205 192, 235 190 C 262 188, 285 160, 302 134 C 312 122, 320 110, 342 101"/>
+<text class="t-cap" x="440" y="246" text-anchor="end">station (m)</text><text class="t-cap" x="8" y="56">elevation (m)</text></g><g transform="translate(540 0)"><text class="t-name" x="0" y="26">Cross-section 529</text>
+<path class="st thin ln" d="M0 60 H440 M0 110 H440 M0 160 H440 M0 210 H440"/><path class="st thin" d="M0 44 V226 H440"/>
+<path d="M150 134 C 175 172, 205 192, 235 190 C 262 188, 285 160, 302 134 Z" fill="rgba(176,122,58,.18)"/>
+<path class="st d" pathLength="1" style="--d:200ms;stroke-width:1.8" d="M6 82 C 50 84, 90 92, 120 104 C 136 112, 142 134, 150 134 H302 C 312 134, 318 112, 334 104 C 366 92, 400 86, 434 84"/>
+<path class="pop" style="--d:900ms;fill:none;stroke:#B07A3A;stroke-width:1.8;stroke-dasharray:6 4" d="M112 100 C 136 112, 142 124, 150 134 C 175 172, 205 192, 235 190 C 262 188, 285 160, 302 134 C 312 122, 320 110, 342 101"/>
+<text class="t-cap" x="440" y="246" text-anchor="end">station (m)</text><text class="t-cap" x="8" y="56">elevation (m)</text></g>
+<g transform="translate(20 284)"><path class="st" style="stroke-width:1.8" d="M0 0 H34"/><text class="t-body" x="44" y="4">Terrain model (DTM)</text><path d="M210 0 H244" fill="none" stroke="#B07A3A" stroke-width="1.8" stroke-dasharray="6 4"/><text class="t-body" x="254" y="4">Survey cross-section</text><rect x="420" y="-8" width="34" height="14" fill="rgba(176,122,58,.18)"/><text class="t-body" x="464" y="4">Difference in bed representation</text><text class="t-sq t-acc" x="960" y="4" text-anchor="end">SCHEMATIC · NOT SURVEY DATA</text></g>
+  </svg></div>
+  <figcaption class="figcap"><b>Highway 543 bridge bed: terrain model against survey cross-sections 528 and 529.</b> The shapes are illustrative and will be replaced by exported sections. <span>Plan HW-Bed543-Test · elevation and station in metres · vertical datum relationship under review · status: sensitivity setup and geometry preprocessing documented, no results reported</span></figcaption>
+  </figure>
   <div class="wide">
     <ul class="status">
       <li><span class="sh"><svg aria-hidden="true"><use href="#s-done"/></svg>Established</span>
         <ul><li>Terrain and geometry preparation</li><li>Computational mesh construction</li><li>Initial hydraulic simulations</li><li>Research questions and experiment structure</li></ul></li>
       <li><span class="sh" style="color:var(--accent)"><svg aria-hidden="true"><use href="#s-eval"/></svg>Under evaluation</span>
-        <ul><li>Hydraulic reference-model quality</li><li>Boundary-condition suitability</li><li>Comparison with available historical evidence</li></ul></li>
+        <ul><li>Hydraulic reference-model quality</li><li>Boundary-condition suitability</li><li>Highway 543 bridge-bed sensitivity setup</li><li>Comparison with available historical evidence</li></ul></li>
       <li><span class="sh mute"><svg aria-hidden="true"><use href="#s-prop"/></svg>Proposed next stages</span>
         <ul><li>Scenario dataset generation</li><li>Surrogate training and calibration</li><li>Hydraulic and intervention-design stress tests</li><li>Active-learning comparisons</li></ul></li>
     </ul>
@@ -1104,7 +1266,7 @@ a.inline-link:hover { border-color: var(--accent); }
 <section class="unit" id="questions"><div class="unit-head grid"><span class="lab mute"><b>05</b>Questions and objectives</span><h2 class="unit-title">One question, three experiments</h2><span class="lab mute cf">RQ1 · RQ2 · RQ3</span></div>
 <div class="unit-body grid anim">
   <div class="wide"><span class="lab mainq-lab" style="display:block">Main research question</span>
-  <p class="mainq">How reliably can a hydraulic surrogate predict the direction and magnitude of floodplain-reconnection effects on spatial maximum flood depth for held-out designs and hydraulic conditions beyond those represented in training and prediction-interval calibration?</p></div>
+  <p class="mainq">How reliably can a design-conditioned hydraulic surrogate predict where floodplain reconnection increases or reduces maximum flood depth, and by how much, when the design, flood hydrograph, roughness conditions, or their combination are held out from training?</p></div>
   <div class="wide" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap)">
   <ol class="rqs">
     <li class="rq">
@@ -1140,11 +1302,14 @@ a.inline-link:hover { border-color: var(--accent); }
 </div></section>
 
 <!-- 06 · METHODOLOGY -->
-<section class="unit" id="method"><div class="unit-head grid"><span class="lab mute"><b>06</b>Methodology</span><h2 class="unit-title">Five work packages, with evaluation at each stage</h2><span class="lab mute cf">WP1 – WP5</span></div>
+<section class="unit" id="method"><div class="unit-head grid"><span class="lab mute"><b>06</b>Methodology</span><h2 class="unit-title">An eight-phase roadmap, with a check before each next step</h2><span class="lab mute cf">Phases 0 – 7</span></div>
 <div class="unit-body grid">
+  <div class="wide method-lead"><span class="lab mainq-lab" style="display:block">Main research question</span>
+  <p class="mainq mainq-sm">How reliably can a design-conditioned hydraulic surrogate predict where floodplain reconnection increases or reduces maximum flood depth, and by how much, when the design, flood hydrograph, roughness conditions, or their combination are held out from training?</p>
+  <ol class="wflow" aria-label="Research workflow"><li><a href="#phase-0"><small>Phase 0</small><b>Highwood River HEC-RAS 2D reference</b></a></li><li><a href="#phase-1"><small>Phases 1–3</small><b>Matched baseline and intervention simulations</b></a></li><li><a href="#phase-4"><small>Phase 4</small><b>Surrogate predictions</b></a></li><li><a href="#phase-5"><small>Phases 5–6</small><b>Independent tests on held-out conditions</b></a></li><li><a href="#phase-7"><small>Phase 7</small><b>Evidence for preliminary design screening</b></a></li></ol></div>
   <div class="prose">
     <p class="key">The Highwood reference model is assessed first; the scenario dataset is then split into training, prediction-interval calibration and independent tests, so that the reliability of every surrogate prediction is judged on scenarios it has never seen.</p>
-    <p>WP1 enables the experiments; WP2, WP3 and WP4 answer RQ1, RQ2 and RQ3; WP5 synthesises them into the limits of useful screening.</p>
+    <p>Phases 0 to 3 build the reference, the designs and the dataset. Phases 4, 5 and 6 answer RQ1, RQ2 and RQ3. Phase 7 turns the results into evidence for design screening.</p>
   </div>
   <div class="side"><div class="prose" style="grid-column:auto"><p class="small">“Prediction-interval calibration” refers to adjusting the surrogate’s uncertainty intervals. It is distinct from hydraulic-model parameter calibration.</p></div></div>
 
@@ -1158,7 +1323,7 @@ a.inline-link:hover { border-color: var(--accent); }
     <!-- col 1 -->
     <rect class="box pop" style="--d:0ms" x="10" y="44" width="200" height="52" rx="4"/>
     <text class="t-box pop" style="--d:0ms" x="110" y="66" text-anchor="middle">Reference-model</text><text class="t-box pop" style="--d:0ms" x="110" y="83" text-anchor="middle">assessment</text>
-    <text class="t-sq" x="110" y="114" text-anchor="middle">WP1 · ENABLES</text>
+    <text class="t-sq" x="110" y="114" text-anchor="middle">PHASES 0–3</text>
     <path class="st d" pathLength="1" style="--d:200ms" d="M110 122 V162"/><path class="st pop" style="--d:600ms" d="M105 157 L110 163 L115 157"/>
     <rect class="box pop" style="--d:300ms" x="10" y="164" width="200" height="52" rx="4"/>
     <text class="t-box pop" style="--d:300ms" x="110" y="195" text-anchor="middle">Scenario dataset</text>
@@ -1176,7 +1341,7 @@ a.inline-link:hover { border-color: var(--accent); }
     <text class="t-box t-acc pop" style="--d:900ms" x="370" y="315" text-anchor="middle">Independent tests</text>
     <text class="t-sq t-acc pop" style="--d:1100ms" x="370" y="354" text-anchor="middle">HELD APART · NO PATH BACK</text>
     <!-- col 3 -->
-    <text class="t-sq t-acc pop" style="--d:1300ms" x="630" y="34" text-anchor="middle">WP2 → RQ1 · WP3 → RQ2</text>
+    <text class="t-sq t-acc pop" style="--d:1300ms" x="630" y="34" text-anchor="middle">PHASE 4 → RQ1 · PHASE 5 → RQ2</text>
     <path class="st d" pathLength="1" style="--d:1000ms" d="M470 70 H528"/><path class="st pop" style="--d:1300ms" d="M523 65 L529 70 L523 75"/>
     <path class="st d" pathLength="1" style="--d:1050ms" d="M470 190 H528"/><path class="st pop" style="--d:1350ms" d="M523 185 L529 190 L523 195"/>
     <rect class="box pop" style="--d:1200ms" x="530" y="44" width="200" height="52" rx="4"/>
@@ -1196,10 +1361,10 @@ a.inline-link:hover { border-color: var(--accent); }
     <path class="st d" pathLength="1" style="--d:2100ms" d="M890 216 V280"/><path class="st pop" style="--d:2400ms" d="M885 276 L890 282 L895 276"/>
     <rect class="box pop" style="--d:2300ms" x="790" y="284" width="200" height="52" rx="4"/>
     <text class="t-box pop" style="--d:2300ms" x="890" y="306" text-anchor="middle">Preliminary intervention</text><text class="t-box pop" style="--d:2300ms" x="890" y="323" text-anchor="middle">screening</text>
-    <text class="t-sq" x="890" y="354" text-anchor="middle">WP5 · SYNTHESIS</text>
+    <text class="t-sq" x="890" y="354" text-anchor="middle">PHASE 7 · SYNTHESIS</text>
     <!-- adaptive loop -->
     <path class="st thin ln" d="M10 400 H990"/>
-    <text class="t-sq t-acc" x="10" y="428">WP4 → RQ3 · ADAPTIVE LOOP UNDER MATCHED SIMULATION BUDGETS</text>
+    <text class="t-sq t-acc" x="10" y="428">PHASE 6 → RQ3 · ADAPTIVE LOOP UNDER MATCHED SIMULATION BUDGETS</text>
     <rect class="box pop" style="--d:2400ms" x="10" y="456" width="200" height="52" rx="4"/>
     <text class="t-box pop" style="--d:2400ms" x="110" y="487" text-anchor="middle">Candidate scenario pool</text>
     <path class="st d" pathLength="1" style="--d:2500ms" d="M210 482 H268"/><path class="st pop" style="--d:2700ms" d="M263 477 L269 482 L263 487"/>
@@ -1221,7 +1386,7 @@ a.inline-link:hover { border-color: var(--accent); }
   <figure class="wide anim d5-mob">
   <svg class="fig" viewBox="0 0 360 880" role="img" aria-label="Method figure, stacked: reference-model assessment, scenario dataset split into training, interval calibration and independent tests; surrogate and interval adjustment; reliability assessment; preliminary intervention screening; and a separate adaptive loop.">
     <rect class="box" x="40" y="10" width="280" height="44" rx="4"/><text class="t-box" x="180" y="37" text-anchor="middle">Reference-model assessment</text>
-    <text class="t-sq" x="180" y="70" text-anchor="middle">WP1 · ENABLES</text>
+    <text class="t-sq" x="180" y="70" text-anchor="middle">PHASES 0–3</text>
     <path class="st d" pathLength="1" d="M180 76 V100"/><path class="st" d="M175 95 L180 101 L185 95"/>
     <rect class="box" x="40" y="102" width="280" height="44" rx="4"/><text class="t-box" x="180" y="129" text-anchor="middle">Scenario dataset</text>
     <path class="st d" pathLength="1" d="M180 146 V164 M180 164 H60 V192 M180 164 V192 M180 164 H300 V192"/>
@@ -1238,9 +1403,9 @@ a.inline-link:hover { border-color: var(--accent); }
     <rect class="box fill" x="40" y="404" width="280" height="44" rx="4"/><text class="t-box t-white" x="180" y="431" text-anchor="middle">Reliability assessment</text>
     <path class="st d" pathLength="1" d="M180 448 V478"/><path class="st" d="M175 473 L180 479 L185 473"/>
     <rect class="box" x="40" y="480" width="280" height="44" rx="4"/><text class="t-box" x="180" y="507" text-anchor="middle">Preliminary intervention screening</text>
-    <text class="t-sq" x="180" y="540" text-anchor="middle">WP5 · SYNTHESIS</text>
+    <text class="t-sq" x="180" y="540" text-anchor="middle">PHASE 7 · SYNTHESIS</text>
     <path class="st thin ln" d="M0 566 H360"/>
-    <text class="t-sq t-acc" x="0" y="590">WP4 → RQ3 · ADAPTIVE LOOP</text>
+    <text class="t-sq t-acc" x="0" y="590">PHASE 6 → RQ3 · ADAPTIVE LOOP</text>
     <rect class="box" x="40" y="604" width="250" height="40" rx="4"/><text class="t-box" x="165" y="629" text-anchor="middle">Candidate scenario pool</text>
     <path class="st" d="M165 644 V662 M160 657 L165 663 L170 657"/>
     <rect class="box acc" x="40" y="664" width="250" height="40" rx="4" stroke-width="1.6"/><text class="t-box t-acc" x="165" y="689" text-anchor="middle">Acquisition rule</text>
@@ -1312,29 +1477,29 @@ a.inline-link:hover { border-color: var(--accent); }
   </svg></div>
   </figure>
 
-  <!-- work packages -->
-  <div class="wide">
-    <div class="wp-tools"><span class="lab mute">Work packages · open a panel for the full method</span><button class="textbtn" type="button" id="wpToggle" aria-pressed="false">Expand all</button></div>
-    <ol class="wplist" id="wplist">
-      <li><details class="wp"><summary><span class="w">WP1<small>Enables</small></span><span><h3>Assess the hydraulic reference</h3><p class="lede">Evaluate the Highwood HEC-RAS 2D model before generating the main surrogate dataset.</p></span><span class="pm" aria-hidden="true"></span></summary>
-        <div class="wp-body"><div>
-          <p>Numerical assessment will consider stability, mass balance and sensitivity to mesh resolution and time-step selection. Historical evaluation will use available June 2013 evidence and document observational limitations, possible differences between historical and available terrain, and the distinction between calibration and independent validation.</p>
-          <p class="oe"><b>Output</b><span>A documented numerical reference model, with its validation evidence and limitations.</span></p>
-          <p class="oe"><b>Evaluation</b><span>Numerical checks and comparison with available observations. Agreement with this reference will be distinguished from agreement with the real flood.</span></p>
-        </div></div></details></li>
-      <li><details class="wp"><summary><span class="w">WP2<small>RQ1</small></span><span><h3>Test hydraulic generalisation and uncertainty</h3><p class="lede">Define physically plausible hydrographs and roughness scenarios, then separate training, prediction-interval calibration and independent test scenarios.</p></span><span class="pm" aria-hidden="true"></span></summary>
-        <div class="wp-body"><div>
-          <p>Tests will distinguish held-out combinations within stated ranges from explicit extrapolation beyond those ranges. The core shifted test regimes will be excluded from both training and interval calibration. The calibration set will be used to adjust prediction intervals, while the test set remains untouched until evaluation.</p>
-          <p>Train a spatial surrogate and evaluate candidate uncertainty approaches, initially considering deep ensembles and conformal calibration. Architecture and output representation will be chosen in light of dataset size and computational feasibility.</p>
-          <p class="oe"><b>Output</b><span>Maximum flood-depth predictions and prediction intervals for a fixed geometry.</span></p>
-          <p class="oe"><b>Evaluation</b><span>Depth errors, wet-area diagnostics, empirical coverage and interval width by scenario class and region of interest. Splits will be made at the scenario/event level, so neighbouring cells or outputs from the same event do not constitute independent event tests.</span></p>
-          <p>State the nominal interval level and the unit of coverage assessment before evaluation. Report coverage and width by scenario class and protection area; cellwise marginal coverage does not establish simultaneous coverage of a whole map or adequate coverage in every subregion. Initial interval assessment concerns agreement with numerical-reference outputs. The reference model’s own observational and structural limitations will be documented alongside that assessment.</p>
-        </div></div></details></li>
-      <li><details class="wp acc" open><summary><span class="w">WP3<small>RQ2 · Main focus</small></span><span><h3>Predict paired intervention effects</h3><p class="lede">Define a manageable, parameterised family of floodplain-reconnection configurations and hold out whole configurations from both training and prediction-interval calibration.</p></span><span class="pm" aria-hidden="true"></span></summary>
-        <div class="wp-body"><div>
-          <p>The exact intervention type, design parameters and physically feasible bounds will be specified in the methodology. Each intervention simulation will be paired with its corresponding baseline under the same forcing and common roughness assumptions, with any intervention-specific roughness changes recorded explicitly. Held-out configurations are excluded from training and calibration, while their design descriptors are provided to the model at prediction time.</p>
-          <p>The study area and the proposed nature-based solution (NbS) are shown below. The map covers the northern part of the Highwood model area; the lower-right panel sketches, conceptually, a possible route for high water onto the floodplain.</p>
-          <figure class="anim nbs-fig"><div class="scroll-x"><svg class="fig fig-wide" viewBox="0 0 1000 704" role="img" aria-label="Oblique terrain view of the northern part of the Highwood HEC-RAS 2D model area near High River, with callouts: west inflow (HEC-RAS inflow boundary); Centre Street Bridge (Highway 2A, Highwood crossing); George Groeneveld Crossing (Highway 543, 498 Avenue E); north outflow (HEC-RAS outflow boundary); higher ground (1,046 metres elevation at marker); Lineham Canal Dike and Little Bow Canal Dike (historical terrain review zones); and the Town of High River (mapped urban area). Lower left: outline of the full model area, geometry g09, whose terrain extends south of the river reach, with the HEC-RAS 2D boundary, the model boundary conditions (west inflow and two outflows) and the south outflow. Lower right: concept sketch of the proposed nature-based solution, floodplain reconnection: an example lowered bank lets high water pass from the river onto the floodplain; site and dimensions are still open.">
+  <!-- eight-phase roadmap -->
+  <div class="wide roadmap" id="roadmap">
+    <div class="wp-tools"><span class="lab mute">Roadmap · select a phase to open it</span></div>
+    <ol class="phases" id="phases">
+<li class="phase">
+<button type="button" class="ptab" id="phase-0-tab" aria-expanded="true" aria-controls="phase-0" data-n="0" data-obj="Develop and assess the Highwood River HEC-RAS 2D model, using the June 2013 flood as the historical reference." data-method="HEC-RAS 2D modelling with numerical sensitivity checks" data-deliv="A documented reference configuration with its remaining limitations"><span class="pn">0</span><span class="pt">Assess the hydraulic reference</span><span class="pst now">In progress</span><span class="pm" aria-hidden="true"></span></button>
+<div class="ppanel" id="phase-0" role="region" aria-labelledby="phase-0-tab"><div class="pp-in">
+<div class="pp-head"><span class="lab">Phase 0 · In progress</span><h3>Assess the hydraulic reference</h3><p>Develop and assess the Highwood River HEC-RAS 2D model, using the June 2013 flood as the historical reference.</p></div>
+<div class="pp-cols"><div><h4>Tasks</h4><ul class="ptasks"><li>Prepare the terrain and the computational mesh, with breaklines along features that steer the flow.</li><li>Assign Manning’s roughness and set the inflow and outflow boundary conditions.</li><li>Investigate how sensitive results are to the bridge-bed representation at Highway 543.</li><li>Assess numerical sensitivity to mesh resolution and time step, and check stability and mass balance.</li><li>Compare with the June 2013 observations that prove usable, and record where they are not.</li></ul></div>
+<dl><dt>Inputs</dt><dd>Terrain data, survey cross-sections, land cover for roughness, boundary hydrographs, June 2013 records</dd><dt>Methods</dt><dd>2D unsteady simulation, mesh and time-step sensitivity, one-factor bed-sensitivity runs, comparison with observations</dd><dt>Models</dt><dd>HEC-RAS 2D and RAS Mapper</dd><dt>Deliverable</dt><dd><b>A documented reference configuration with its remaining limitations</b></dd></dl></div>
+<p class="pcheck"><b>Check before moving on</b><span>Numerical sensitivity is quantified, the vertical datum relationship at Highway 543 is resolved or stated as a limitation, and agreement with observations is documented separately from agreement between simulations.</span></p>
+
+
+</div></div></li>
+<li class="phase">
+<button type="button" class="ptab" id="phase-1-tab" aria-expanded="true" aria-controls="phase-1" data-n="1" data-obj="Identify candidate areas and parameterise a feasible family of floodplain-reconnection designs." data-method="Terrain analysis and design parameterisation" data-deliv="A design catalogue"><span class="pn">1</span><span class="pt">Define the reconnection designs</span><span class="pst ">Planned</span><span class="pm" aria-hidden="true"></span></button>
+<div class="ppanel" id="phase-1" role="region" aria-labelledby="phase-1-tab"><div class="pp-in">
+<div class="pp-head"><span class="lab">Phase 1 · Planned</span><h3>Define the reconnection designs</h3><p>Identify candidate areas and parameterise a feasible family of floodplain-reconnection designs.</p></div>
+<div class="pp-cols"><div><h4>Tasks</h4><ul class="ptasks"><li>Identify candidate reconnection areas from terrain, flow paths and land constraints.</li><li>Specify opening location, width and invert elevation where they apply.</li><li>Prepare baseline and modified terrain, and the terrain-change raster between them.</li><li>Mark the areas where depth increases and reductions will be evaluated.</li></ul></div>
+<dl><dt>Inputs</dt><dd>Reference terrain and mesh from Phase 0, flow paths, land and infrastructure constraints</dd><dt>Methods</dt><dd>GIS screening, parameter ranges with stated physical bounds, terrain modification</dd><dt>Models</dt><dd>RAS Mapper and ArcGIS</dd><dt>Deliverable</dt><dd><b>A design catalogue</b></dd></dl></div>
+<p class="pcheck"><b>Check before moving on</b><span>Every design is physically feasible, its parameters are recorded, and evaluation areas are fixed before any surrogate is trained.</span></p>
+
+<p>The study area and one possible reconnection concept are shown below. The map covers the northern part of the Highwood model area; the lower-right panel sketches a possible route for high water onto the floodplain.</p><figure class="anim nbs-fig"><div class="scroll-x"><svg class="fig fig-wide" viewBox="0 0 1000 704" role="img" aria-label="Oblique terrain view of the northern part of the Highwood HEC-RAS 2D model area near High River, with callouts: west inflow (HEC-RAS inflow boundary); Centre Street Bridge (Highway 2A, Highwood crossing); George Groeneveld Crossing (Highway 543, 498 Avenue E); north outflow (HEC-RAS outflow boundary); higher ground (1,046 metres elevation at marker); Lineham Canal Dike and Little Bow Canal Dike (historical terrain review zones); and the Town of High River (mapped urban area). Lower left: outline of the full model area, geometry g09, whose terrain extends south of the river reach, with the HEC-RAS 2D boundary, the model boundary conditions (west inflow and two outflows) and the south outflow. Lower right: concept sketch of the proposed nature-based solution, floodplain reconnection: an example lowered bank lets high water pass from the river onto the floodplain; site and dimensions are still open.">
 <image class="pop" style="--d:0ms" href="assets/highwood_model_block.webp" x="206.7" y="53.7" width="600.6" height="342.2" preserveAspectRatio="none"/>
 <path class="pop" style="--d:500ms;fill:none;stroke:#fff;stroke-width:4.2;stroke-linejoin:round;stroke-linecap:round;stroke-opacity:.92" d="M213.5 44.0 L213.5 59.5 L297.1 197.4"/>
 <path class="st d" pathLength="1" style="--d:500ms;stroke:var(--accent);stroke-width:1.5" d="M213.5 44.0 L213.5 59.5 L297.1 197.4"/>
@@ -1394,27 +1559,87 @@ a.inline-link:hover { border-color: var(--accent); }
 <path class="st acc bold flowdash" d="M552.0 594.0 L780.0 594.0 Q830.0 594.0 868.0 608.0"/><path class="st acc bold pop" style="--d:1300ms" d="M856.6 610.4 L870.0 609.0 L860.8 599.2"/>
 <g class="pop" style="--d:1200ms"><text class="t-name t-acc" x="532" y="578">River</text><text class="t-name t-acc" x="902" y="604">Floodplain</text></g>
 <text class="t-cap" x="522" y="696">A possible high-water route onto the floodplain.</text>
-</svg></div></figure>
-          <p>For a location x and matched scenario s: <span class="formula">Δd<sub>max</sub>(x, s) = d<sub>max,intervention</sub>(x, s) − d<sub>max,baseline</sub>(x, s)</span></p>
-          <p>A negative value denotes a reduction in maximum depth; a positive value denotes an increase. Prediction intervals for these paired effects will be constructed and assessed with their dependence preserved.</p>
-          <p class="oe"><b>Output</b><span>Design-conditioned depth maps, paired effect maps and uncertainty estimates.</span></p>
-          <p class="oe"><b>Evaluation</b><span>Held-out designs and combined hydraulic/design shifts; effect-magnitude errors; wrong-direction predictions outside a stated near-zero tolerance; and coverage–width performance in protection areas.</span></p>
-          <p>Where terrain elevations are modified, depth changes will be interpreted alongside water-surface elevations. The difference above compares event-maximum maps; it does not imply that the two maxima occur simultaneously.</p>
-        </div></div></details></li>
-      <li><details class="wp"><summary><span class="w">WP4<small>RQ3</small></span><span><h3>Compare scenario-selection strategies</h3><p class="lede">Evaluate an active-learning rule against conventional strategies such as random and space-filling sampling, starting from comparable initial information.</p></span><span class="pm" aria-hidden="true"></span></summary>
-        <div class="wp-body"><div>
-          <p>Count all required hydraulic simulations, including the cost of paired baseline/intervention outputs and reusable baseline runs. Keep independent test scenarios outside acquisition, training and calibration. Preserve the separation of calibration data from adaptive selection.</p>
-          <p class="oe"><b>Output</b><span>Learning curves under matched hydraulic simulation budgets.</span></p>
-          <p class="oe"><b>Evaluation</b><span>Absolute-depth and paired-effect accuracy, empirical coverage, interval width and total cost, including surrogate training and acquisition overhead. Repeated selections or seeds will quantify variability. Data-efficiency improvements will be reported as observed outcomes.</span></p>
-        </div></div></details></li>
-      <li><details class="wp"><summary><span class="w">WP5<small>Synthesis</small></span><span><h3>Establish the limits of useful screening</h3><p class="lede">Synthesise the tests into spatial and scenario-based evidence on where predictions support the intended comparison.</p></span><span class="pm" aria-hidden="true"></span></summary>
-        <div class="wp-body"><div>
-          <p>The synthesis will show where predictions support the intended comparison, where uncertainty remains too broad, and where additional reference simulations are needed.</p>
-          <p class="oe"><b>Output</b><span>Reliability summaries, a documented evaluation workflow and guidance for screening the defined family of interventions.</span></p>
-          <p class="oe"><b>Evaluation</b><span>Whether the conclusions remain supported across independent scenario classes. Claims will be scoped to the case study, intervention family and tested ranges.</span></p>
-        </div></div></details></li>
+</svg></div></figure><p class="figcap">Existing domain view · HEC-RAS geometry g09 · proposed intervention shown as a schematic; site and dimensions are open</p>
+</div></div></li>
+<li class="phase">
+<button type="button" class="ptab" id="phase-2-tab" aria-expanded="true" aria-controls="phase-2" data-n="2" data-obj="Test whether intervention effects are interpretable relative to numerical sensitivity, before a larger dataset is built." data-method="Matched baseline and intervention simulations" data-deliv="Six scenario configurations and four paired effect maps"><span class="pn">2</span><span class="pt">Run the paired pilot</span><span class="pst ">Planned</span><span class="pm" aria-hidden="true"></span></button>
+<div class="ppanel" id="phase-2" role="region" aria-labelledby="phase-2-tab"><div class="pp-in">
+<div class="pp-head"><span class="lab">Phase 2 · Planned</span><h3>Run the paired pilot</h3><p>Test whether intervention effects are interpretable relative to numerical sensitivity, before a larger dataset is built.</p></div>
+<div class="pp-cols"><div><h4>Tasks</h4><ul class="ptasks"><li>Run two hydrographs on one baseline geometry and two intervention geometries, with one roughness map.</li><li>Compare maximum depth for each pair on a common grid, under matched forcing and shared roughness assumptions.</li><li>Where terrain changes, read depth alongside water-surface elevation.</li><li>Compare the size of each effect with the numerical sensitivity found in Phase&nbsp;0.</li></ul></div>
+<dl><dt>Inputs</dt><dd>Reference configuration, two designs from the catalogue, two hydrographs, one roughness map</dd><dt>Methods</dt><dd>Paired simulation, common-grid resampling, map differencing</dd><dt>Models</dt><dd>HEC-RAS 2D</dd><dt>Deliverable</dt><dd><b>Six scenario configurations and four paired effect maps</b></dd></dl></div>
+<p class="pcheck"><b>Check before moving on</b><span>Effects are distinguishable from numerical sensitivity in the evaluation areas. If they are not, designs or numerical settings are revised first.</span></p>
+
+<figure class="pfig"><div class="pilot" role="img" aria-label="Proposed pilot: two hydrographs by three geometries gives six scenario configurations. Each of the two intervention geometries is compared with the baseline under the same hydrograph, giving four paired effect maps.">
+<span class="ph"></span><span class="ph">Baseline geometry</span><span class="ph">Intervention A</span><span class="ph">Intervention B</span>
+<span class="pr">Hydrograph 1</span><span class="pc b">Run 1</span><span class="pc">Run 2<i>effect A1</i></span><span class="pc">Run 3<i>effect B1</i></span>
+<span class="pr">Hydrograph 2</span><span class="pc b">Run 4</span><span class="pc">Run 5<i>effect A2</i></span><span class="pc">Run 6<i>effect B2</i></span></div>
+<figcaption class="figcap">Proposed pilot with one roughness map: <b>six scenario configurations, four paired effect maps.</b> Each effect is an intervention run minus the baseline run in the same row.</figcaption></figure>
+</div></div></li>
+<li class="phase">
+<button type="button" class="ptab" id="phase-3-tab" aria-expanded="true" aria-controls="phase-3" data-n="3" data-obj="Generate a traceable scenario dataset and separate it into independent groups." data-method="Scenario design with event-level and design-level splits" data-deliv="Aligned maps and a dataset manifest"><span class="pn">3</span><span class="pt">Build and partition the dataset</span><span class="pst ">Planned</span><span class="pm" aria-hidden="true"></span></button>
+<div class="ppanel" id="phase-3" role="region" aria-labelledby="phase-3-tab"><div class="pp-in">
+<div class="pp-head"><span class="lab">Phase 3 · Planned</span><h3>Build and partition the dataset</h3><p>Generate a traceable scenario dataset and separate it into independent groups.</p></div>
+<div class="pp-cols"><div><h4>Tasks</h4><ul class="ptasks"><li>Vary hydrograph shape, peak, volume and duration, and channel and floodplain roughness.</li><li>Track scenario, event, geometry, roughness and HEC-RAS plan IDs for every run.</li><li>Distinguish dry cells from NoData.</li><li>Assign event and design groups before extracting any patches.</li><li>Write a manifest for training, model selection, interval calibration and independent testing.</li></ul></div>
+<dl><dt>Inputs</dt><dd>Reference configuration, design catalogue, hydrograph and roughness ranges</dd><dt>Methods</dt><dd>Space-filling scenario design, grouped splitting, raster alignment and quality checks</dd><dt>Models</dt><dd>HEC-RAS 2D, with Python for processing</dd><dt>Deliverable</dt><dd><b>Aligned maps and a dataset manifest</b></dd></dl></div>
+<p class="pcheck"><b>Check before moving on</b><span>No event or design appears in more than one group where the test requires it to be held out, and every map traces back to a plan ID.</span></p>
+
+
+</div></div></li>
+<li class="phase">
+<button type="button" class="ptab" id="phase-4-tab" aria-expanded="true" aria-controls="phase-4" data-n="4" data-obj="Measure how well a fixed-geometry surrogate predicts maximum depth for hydraulic conditions it has not seen." data-method="Direct U-Net with controlled comparison of hydrograph inputs" data-deliv="Error by test regime for a fixed geometry, with a lightweight comparator"><span class="pn">4</span><span class="pt">Train the baseline and test hydraulic generalisation</span><span class="pst ">Planned</span><span class="pm" aria-hidden="true"></span></button>
+<div class="ppanel" id="phase-4" role="region" aria-labelledby="phase-4-tab"><div class="pp-in">
+<div class="pp-head"><span class="lab">Phase 4 · Planned</span><h3>Train the baseline and test hydraulic generalisation</h3><p>Measure how well a fixed-geometry surrogate predicts maximum depth for hydraulic conditions it has not seen.</p></div>
+<div class="pp-cols"><div><h4>Tasks</h4><ul class="ptasks"><li>Train Direct U-Net on fixed geometry as the planned baseline.</li><li>Hold the spatial architecture fixed and compare peak discharge alone, hydrograph descriptors, and a Conv1D encoder for the full hydrograph.</li><li>Include a lightweight comparator such as Tweedie XGBoost, or PCA with a Gaussian process.</li><li>Evaluate on new combinations within the sampled ranges and, separately, on explicitly extrapolative conditions.</li></ul></div>
+<dl><dt>Inputs</dt><dd>Phase 3 training and model-selection groups, terrain and roughness rasters, hydrographs</dd><dt>Methods</dt><dd>Supervised raster regression, input ablation, grouped evaluation</dd><dt>Models</dt><dd>Direct U-Net as baseline; Tweedie XGBoost, PCA with a Gaussian process, LSG and DeepONet as comparators or conditional extensions</dd><dt>Deliverable</dt><dd><b>Error by test regime for a fixed geometry, with a lightweight comparator</b></dd></dl></div>
+<p class="pcheck"><b>Check before moving on</b><span>Maximum-depth error and inundation extent are reported by regime, and any gap between the baseline and the lightweight comparator is explained.</span></p>
+<div class="arch-wrap"><h4>Architecture panels</h4><ul class="acards"><li><button type="button" class="acard base" data-arch="unet" aria-haspopup="dialog"><span class="achip">Planned baseline</span><b>Direct U-Net</b><span class="arole">Primary spatial baseline</span><span class="aprev"><span>Maps terrain, roughness and the flood hydrograph directly to maximum depth or a signed effect map.</span></span><span class="aopen">Open panel <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7 H12 M7 2 L12 7 L7 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button></li><li><button type="button" class="acard" data-arch="xgb" aria-haspopup="dialog"><span class="achip">Reviewed</span><b>Tweedie XGBoost</b><span class="arole">Lightweight cell-level depth comparator</span><span class="aprev"><span>Predicts depth cell by cell from tabular features. Shows whether a spatial network is worth its cost.</span></span><span class="aopen">Open panel <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7 H12 M7 2 L12 7 L7 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button></li><li><button type="button" class="acard" data-arch="lsg" aria-haspopup="dialog"><span class="achip">Reviewed</span><b>LSG</b><span class="arole">Low-fidelity simulation, spatial representation and Gaussian process</span><span class="aprev"><span>Corrects a fast coarse simulation with a statistical model. PCA with a Gaussian process is the simpler alternative.</span></span><span class="aopen">Open panel <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7 H12 M7 2 L12 7 L7 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button></li><li><button type="button" class="acard" data-arch="deeponet" aria-haspopup="dialog"><span class="achip">Reviewed</span><b>DeepONet / PI-DeepONet</b><span class="arole">Hydrograph and scenario inputs to a spatial field</span><span class="aprev"><span>Learns a mapping from the whole hydrograph to a depth field. Considered for hydraulic generalisation.</span></span><span class="aopen">Open panel <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7 H12 M7 2 L12 7 L7 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button></li></ul></div>
+
+</div></div></li>
+<li class="phase main">
+<button type="button" class="ptab" id="phase-5-tab" aria-expanded="true" aria-controls="phase-5" data-n="5" data-obj="Predict where a design the model has never seen increases or reduces maximum depth, and by how much." data-method="Design-conditioned U-Net, tested on held-out designs" data-deliv="Signed effect maps with magnitude and direction errors"><span class="pn">5</span><span class="pt">Predict the effects of held-out reconnection designs</span><span class="pst ">Planned</span><span class="pm" aria-hidden="true"></span></button>
+<div class="ppanel" id="phase-5" role="region" aria-labelledby="phase-5-tab"><div class="pp-in">
+<div class="pp-head"><span class="lab">Phase 5 · Planned</span><h3>Predict the effects of held-out reconnection designs</h3><p>Predict where a design the model has never seen increases or reduces maximum depth, and by how much.</p></div>
+<div class="pp-cols"><div><h4>Tasks</h4><ul class="ptasks"><li>Condition the U-Net on design geometry through terrain, terrain change and design descriptors.</li><li>Compare direct prediction of the depth difference with subtraction of two predicted maximum-depth maps.</li><li>Evaluate effect magnitude, wrong-direction predictions outside a predefined near-zero tolerance, and newly wet or dry areas.</li><li>Test every combination of represented or held-out designs with represented or shifted hydraulic regimes.</li></ul></div>
+<dl><dt>Inputs</dt><dd>Paired simulations, design descriptors, evaluation areas, near-zero tolerance fixed in advance</dd><dt>Methods</dt><dd>Design conditioning, paired-effect evaluation, 2 × 2 stress test</dd><dt>Models</dt><dd>Direct U-Net as baseline; SGUnet, mSWE-GNN and GINO as conditional comparators</dd><dt>Deliverable</dt><dd><b>Signed effect maps with magnitude and direction errors</b></dd></dl></div>
+<p class="pcheck"><b>Check before moving on</b><span>Independent test cases stayed outside model selection and interval calibration, and results are reported for each cell of the test matrix.</span></p>
+<div class="arch-wrap"><h4>Architecture panels</h4><ul class="acards"><li><button type="button" class="acard base" data-arch="unet" aria-haspopup="dialog"><span class="achip">Planned baseline</span><b>Direct U-Net</b><span class="arole">Primary spatial baseline</span><span class="aprev"><span>Maps terrain, roughness and the flood hydrograph directly to maximum depth or a signed effect map.</span></span><span class="aopen">Open panel <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7 H12 M7 2 L12 7 L7 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button></li><li><button type="button" class="acard" data-arch="sgunet" aria-haspopup="dialog"><span class="achip">Reviewed</span><b>SGUnet</b><span class="arole">Coarse HEC-RAS output and fine terrain to refined depth</span><span class="aprev"><span>Refines a coarse hydraulic simulation to fine resolution. The question is whether the coarse model keeps the important flow paths.</span></span><span class="aopen">Open panel <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7 H12 M7 2 L12 7 L7 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button></li><li><button type="button" class="acard" data-arch="gnn" aria-haspopup="dialog"><span class="achip">Reviewed</span><b>mSWE-GNN</b><span class="arole">Mesh-based option for narrow flow paths, structures or openings</span><span class="aprev"><span>Works on the computational mesh instead of a raster, so narrow openings are not averaged away.</span></span><span class="aopen">Open panel <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7 H12 M7 2 L12 7 L7 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button></li><li><button type="button" class="acard" data-arch="gino" aria-haspopup="dialog"><span class="achip">Reviewed</span><b>GINO</b><span class="arole">Geometry-aware operator for held-out design comparisons</span><span class="aprev"><span>Encodes irregular geometry before learning the solution operator. Considered for designs the model has not seen.</span></span><span class="aopen">Open panel <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7 H12 M7 2 L12 7 L7 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button></li></ul></div>
+<figure class="pfig"><p class="eqn"><b>Change in maximum depth</b> = intervention maximum depth − baseline maximum depth</p>
+<div class="scroll-x"><svg class="fig fig-wide" viewBox="0 0 960 290" role="img" aria-label="Schematic of the central comparison: intervention maximum depth minus baseline maximum depthgives a signed difference. Teal areas show reductions along the river, and copper areas show increases on the reconnected floodplain. The legend is centred on zero.">
+<g transform="translate(0 0)"><text class="t-name" x="0" y="16">Intervention</text><rect x="0" y="28" width="270" height="180" fill="#F7FAFB" stroke="var(--line)"/><path d="M0 126 C 60 104, 90 74, 142 86 S 220 120, 270 98 V146 C 220 170, 190 146, 140 138 S 60 156, 0 174 Z" fill="rgba(18,43,57,.22)"/><path d="M120 132 C 150 140, 196 146, 226 160 C 238 184, 190 200, 150 194 C 118 186, 108 156, 120 132 Z" fill="rgba(18,43,57,.34)"/><path d="M0 150 C 60 130, 90 100, 140 112 S 220 150, 270 120" fill="none" stroke="var(--ink)" stroke-width="8" stroke-opacity=".62"/><path d="M118 128 L132 140" stroke="#fff" stroke-width="5"/></g><text x="300" y="124" text-anchor="middle" font-size="22" fill="var(--mute)">−</text><g transform="translate(330 0)"><text class="t-name" x="0" y="16">Baseline</text><rect x="0" y="28" width="270" height="180" fill="#F7FAFB" stroke="var(--line)"/><path d="M0 122 C 60 100, 90 66, 142 80 S 220 118, 270 90 V152 C 220 178, 190 150, 140 142 S 60 160, 0 178 Z" fill="rgba(18,43,57,.22)"/><path d="M0 150 C 60 130, 90 100, 140 112 S 220 150, 270 120" fill="none" stroke="var(--ink)" stroke-width="9" stroke-opacity=".75"/></g><text x="630" y="126" text-anchor="middle" font-size="22" fill="var(--mute)">=</text><g transform="translate(660 0)"><text class="t-name" x="0" y="16">Change in maximum depth</text><rect x="0" y="28" width="270" height="180" fill="#F7FAFB" stroke="var(--line)"/><path d="M0 122 C 60 100, 90 66, 142 80 S 220 118, 270 90 V152 C 220 178, 190 150, 140 142 S 60 160, 0 178 Z" fill="url(#dband)"/><path d="M120 132 C 150 140, 196 146, 226 160 C 238 184, 190 200, 150 194 C 118 186, 108 156, 120 132 Z" fill="rgba(176,122,58,.72)"/><path d="M0 150 C 60 130, 90 100, 140 112 S 220 150, 270 120" fill="none" stroke="var(--mute)" stroke-width="1" stroke-dasharray="3 4"/></g>
+<defs><linearGradient id="dband"><stop offset="0" stop-color="#006D77" stop-opacity=".08"/><stop offset="1" stop-color="#006D77" stop-opacity=".7"/></linearGradient><linearGradient id="dgrad"><stop offset="0" stop-color="#006D77"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#B07A3A"/></linearGradient></defs>
+<rect x="660" y="230" width="270" height="14" fill="url(#dgrad)" stroke="var(--line)"/><path class="st thin" d="M795 226 V248"/>
+<text class="t-body" x="660" y="266">− reduction</text><text class="t-body" x="795" y="266" text-anchor="middle">0</text><text class="t-body" x="930" y="266" text-anchor="end">increase +</text>
+<rect x="0" y="230" width="22" height="14" fill="rgba(18,43,57,.22)"/><text class="t-body" x="30" y="242">Shallower</text><rect x="120" y="230" width="22" height="14" fill="rgba(18,43,57,.72)"/><text class="t-body" x="150" y="242">Deeper</text>
+<text class="t-sq t-acc" x="0" y="280">SCHEMATIC · NOT MODEL OUTPUT</text></svg></div>
+<figcaption class="figcap">The same design can lower depth in one place and raise it in another, so both patterns are shown with a legend centred on zero.</figcaption></figure><figure class="pfig"><table class="tm"><caption class="lab">Test matrix</caption><thead><tr><td></td><th scope="col">Represented hydraulic regime</th><th scope="col">Shifted hydraulic regime</th></tr></thead><tbody>
+<tr><th scope="row">Represented designs</th><td>Independent scenarios in a familiar regime</td><td>Hydraulic generalisation or extrapolation</td></tr>
+<tr><th scope="row">Held-out designs</th><td>Design generalisation</td><td class="hot">Central stress test: both shifts together</td></tr></tbody></table>
+<figcaption class="figcap">All four cells use independent test cases, kept outside model selection and interval calibration.</figcaption></figure>
+</div></div></li>
+<li class="phase">
+<button type="button" class="ptab" id="phase-6-tab" aria-expanded="true" aria-controls="phase-6" data-n="6" data-obj="Find out whether prediction intervals hold up under each test regime, and which sampling strategy uses simulations best." data-method="Deep ensembles, conformal calibration and matched-budget sampling" data-deliv="Coverage and width by regime and area, with learning curves"><span class="pn">6</span><span class="pt">Test uncertainty and data efficiency</span><span class="pst ">Planned</span><span class="pm" aria-hidden="true"></span></button>
+<div class="ppanel" id="phase-6" role="region" aria-labelledby="phase-6-tab"><div class="pp-in">
+<div class="pp-head"><span class="lab">Phase 6 · Planned</span><h3>Test uncertainty and data efficiency</h3><p>Find out whether prediction intervals hold up under each test regime, and which sampling strategy uses simulations best.</p></div>
+<div class="pp-cols"><div><h4>Tasks</h4><ul class="ptasks"><li>Consider deep ensembles, and conformal calibration where independent calibration data are sufficient.</li><li>Report empirical interval coverage and width by test regime and area.</li><li>Compare random, space-filling and adaptive scenario selection under matched high-fidelity simulation budgets, with a fixed independent test set.</li><li>Optional extensions, each with its own data requirements: arrival time, and temporal mass-balance checks.</li></ul></div>
+<dl><dt>Inputs</dt><dd>Independent calibration group, fixed test set, candidate scenario pool; depth sequences for the optional extensions</dd><dt>Methods</dt><dd>Ensembling, conformal prediction, active learning, repeated seeds</dd><dt>Models</dt><dd>Direct U-Net as baseline; FloodSformer, multi-resolution neural operators and conditional diffusion as conditional extensions</dd><dt>Deliverable</dt><dd><b>Coverage and width by regime and area, with learning curves</b></dd></dl></div>
+<p class="pcheck"><b>Check before moving on</b><span>Coverage is reported without assuming it transfers to shifted regimes, and every paired and baseline run is counted in the simulation budget.</span></p>
+<div class="arch-wrap"><h4>Architecture panels</h4><ul class="acards"><li><button type="button" class="acard" data-arch="mrno" aria-haspopup="dialog"><span class="achip">Reviewed</span><b>Multi-resolution neural operator</b><span class="arole">Coarse-to-fine option for spatial and temporal fields</span><span class="aprev"><span>Learns basin-scale evolution on a coarse grid, then refines local windows.</span></span><span class="aopen">Open panel <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7 H12 M7 2 L12 7 L7 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button></li><li><button type="button" class="acard" data-arch="former" aria-haspopup="dialog"><span class="achip">Reviewed</span><b>FloodSformer</b><span class="arole">Temporal forecasting option for depth sequences and arrival time</span><span class="aprev"><span>Forecasts the next depth maps from earlier ones. Relevant only to the optional temporal extension.</span></span><span class="aopen">Open panel <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7 H12 M7 2 L12 7 L7 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button></li><li><button type="button" class="acard" data-arch="diffusion" aria-haspopup="dialog"><span class="achip">Reviewed</span><b>Conditional diffusion</b><span class="arole">Later refinement comparator for sharp inundation boundaries</span><span class="aprev"><span>Generates fine detail from a coarse prediction. Considered later, if boundary sharpness matters.</span></span><span class="aopen">Open panel <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7 H12 M7 2 L12 7 L7 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button></li></ul></div>
+
+</div></div></li>
+<li class="phase">
+<button type="button" class="ptab" id="phase-7-tab" aria-expanded="true" aria-controls="phase-7" data-n="7" data-obj="State where the surrogate can support preliminary comparison of reconnection designs, and where it cannot." data-method="Synthesis across regimes, areas and designs" data-deliv="Maps, error and uncertainty summaries, runtime comparisons and a reproducible workflow"><span class="pn">7</span><span class="pt">Translate results into engineering evidence</span><span class="pst ">Planned</span><span class="pm" aria-hidden="true"></span></button>
+<div class="ppanel" id="phase-7" role="region" aria-labelledby="phase-7-tab"><div class="pp-in">
+<div class="pp-head"><span class="lab">Phase 7 · Planned</span><h3>Translate results into engineering evidence</h3><p>State where the surrogate can support preliminary comparison of reconnection designs, and where it cannot.</p></div>
+<div class="pp-cols"><div><h4>Tasks</h4><ul class="ptasks"><li>Summarise where the surrogate can support preliminary comparison of designs.</li><li>Show where it misses local increases in depth.</li><li>Identify where further HEC-RAS runs are needed.</li><li>Document the workflow so that it can be reproduced.</li></ul></div>
+<dl><dt>Inputs</dt><dd>Results from Phases 4 to 6, runtime records, dataset manifest</dd><dt>Methods</dt><dd>Spatial and scenario-based synthesis, runtime comparison, reproducibility review</dd><dt>Models</dt><dd>The surrogates evaluated in Phases 4 to 6, with HEC-RAS 2D as reference</dd><dt>Deliverable</dt><dd><b>Maps, error and uncertainty summaries, runtime comparisons and a reproducible workflow</b></dd></dl></div>
+<p class="pcheck"><b>Check before moving on</b><span>Conclusions stay within the case study, the design family and the tested ranges.</span></p>
+
+
+</div></div></li>
+<li class="pprev-li"><div class="pprev" id="pprev"><div><small>Objective</small><p data-k="obj"></p></div><div><small>Main method</small><p data-k="method"></p></div><div><small>Deliverable</small><p data-k="deliv"></p></div></div></li>
     </ol>
   </div>
+  <div class="wide archidx" id="architectures"><div class="wp-tools"><span class="lab mute">Model families reviewed · Direct U-Net is the planned baseline, the others are comparators or conditional extensions</span></div><ul><li><button type="button" data-arch="unet" aria-haspopup="dialog"><b>Direct U-Net</b><span>Primary spatial baseline</span><small>Phases 4 and 5</small></button></li><li><button type="button" data-arch="xgb" aria-haspopup="dialog"><b>Tweedie XGBoost</b><span>Lightweight cell-level depth comparator</span><small>Phase 4</small></button></li><li><button type="button" data-arch="lsg" aria-haspopup="dialog"><b>LSG</b><span>Low-fidelity simulation, spatial representation and Gaussian process</span><small>Phase 4</small></button></li><li><button type="button" data-arch="deeponet" aria-haspopup="dialog"><b>DeepONet / PI-DeepONet</b><span>Hydrograph and scenario inputs to a spatial field</span><small>Phase 4</small></button></li><li><button type="button" data-arch="sgunet" aria-haspopup="dialog"><b>SGUnet</b><span>Coarse HEC-RAS output and fine terrain to refined depth</span><small>Phase 5</small></button></li><li><button type="button" data-arch="gnn" aria-haspopup="dialog"><b>mSWE-GNN</b><span>Mesh-based option for narrow flow paths, structures or openings</span><small>Phase 5</small></button></li><li><button type="button" data-arch="gino" aria-haspopup="dialog"><b>GINO</b><span>Geometry-aware operator for held-out design comparisons</span><small>Phase 5</small></button></li><li><button type="button" data-arch="mrno" aria-haspopup="dialog"><b>Multi-resolution neural operator</b><span>Coarse-to-fine option for spatial and temporal fields</span><small>Phase 6</small></button></li><li><button type="button" data-arch="former" aria-haspopup="dialog"><b>FloodSformer</b><span>Temporal forecasting option for depth sequences and arrival time</span><small>Phase 6</small></button></li><li><button type="button" data-arch="diffusion" aria-haspopup="dialog"><b>Conditional diffusion</b><span>Later refinement comparator for sharp inundation boundaries</span><small>Phase 6</small></button></li></ul></div>
 </div></section>
 
 <!-- 07 · CONTRIBUTIONS -->
@@ -1434,26 +1659,26 @@ a.inline-link:hover { border-color: var(--accent); }
 <!-- 08 · PLAN -->
 <section class="unit" id="plan"><div class="unit-head grid"><span class="lab mute"><b>08</b>Research plan</span><h2 class="unit-title">An indicative four-year sequence</h2><span class="lab mute cf">Adaptable</span></div>
 <div class="unit-body grid">
-  <div class="prose"><p>The sequence is adaptable to the supervisor’s programme, available observations and computing resources. Reference-model assessment precedes the main surrogate dataset, and writing and documentation continue throughout.</p></div>
+  <div class="prose"><p>Years are counted from the start of the PhD. The sequence is adaptable to the supervisor’s programme, available observations and computing resources. Reference-model assessment precedes the main surrogate dataset, and writing and documentation continue throughout.</p></div>
   <div class="side"><div class="prose" style="grid-column:auto"><h3>Scope priority</h3><p class="small" style="color:var(--ink)">The fixed-geometry experiment establishes the modelling and uncertainty-assessment foundation. Reliability of paired intervention effects under held-out designs and hydraulic shifts is the main research focus. Active learning is a subsequent extension, undertaken once data generation, independent testing and interval calibration are functioning.</p></div></div>
   <figure class="wide anim">
-  <div class="scroll-x"><svg class="fig fig-wide" viewBox="0 0 960 300" role="img" aria-label="Indicative four-year timeline: literature review and WP1 in Year 1; WP2 from the second half of Year 1 through Year 2; WP3 definition in Year 2 and experiments in Year 3; WP4 development in Year 3 overlapping WP3, benchmarks in Year 4; WP5 synthesis in Year 4; documentation and writing continuous; one milestone at the end of each year.">
+  <div class="scroll-x"><svg class="fig fig-wide" viewBox="0 0 960 300" role="img" aria-label="Indicative four-year timeline: literature review and Phase 0 in Year 1; Phases 1 to 4 from the second half of Year 1 through Year 2; Phase 5 preparation in Year 2 and experiments in Year 3; Phase 6 development in Year 3 overlapping Phase 5, benchmarks in Year 4; Phase 7 synthesis in Year 4; documentation and writing continuous; one milestone at the end of each year.">
     <text class="t-small" x="244" y="18">Year 1</text><text class="t-small" x="419" y="18">Year 2</text><text class="t-small" x="594" y="18">Year 3</text><text class="t-small" x="769" y="18">Year 4</text>
     <path class="st thin ln" d="M240 26 V284 M415 26 V284 M590 26 V284 M765 26 V284 M940 26 V284"/>
     <text class="t-body" x="0" y="50">Literature review</text>
     <rect class="pop" style="--d:100ms" x="242" y="38" width="171" height="16" fill="var(--ink)"/>
-    <text class="t-body" x="0" y="80">WP1 · hydraulic reference</text>
+    <text class="t-body" x="0" y="80">Phase 0 · hydraulic reference</text>
     <rect class="pop" style="--d:200ms" x="242" y="68" width="171" height="16" fill="var(--ink)"/>
-    <text class="t-body" x="0" y="110">WP2 · hydraulics · RQ1</text>
+    <text class="t-body" x="0" y="110">Phases 1–4 · designs, data, RQ1</text>
     <rect class="pop" style="--d:300ms" x="328" y="98" width="85" height="16" fill="var(--ink)" fill-opacity=".3"/>
     <rect class="pop" style="--d:380ms" x="417" y="98" width="171" height="16" fill="var(--ink)"/>
-    <text class="t-body" font-weight="600" x="0" y="140" fill="var(--accent)">WP3 · paired effects · RQ2</text>
+    <text class="t-body" font-weight="600" x="0" y="140" fill="var(--accent)">Phase 5 · paired effects · RQ2</text>
     <rect class="pop" style="--d:460ms" x="417" y="128" width="171" height="16" fill="var(--accent)" fill-opacity=".3"/>
     <rect class="pop" style="--d:540ms" x="592" y="128" width="171" height="16" fill="var(--accent)"/>
-    <text class="t-body" x="0" y="170">WP4 · scenario selection · RQ3</text>
+    <text class="t-body" x="0" y="170">Phase 6 · intervals, budget · RQ3</text>
     <rect class="pop" style="--d:620ms" x="592" y="158" width="171" height="16" fill="var(--ink)" fill-opacity=".3"/>
     <rect class="pop" style="--d:700ms" x="767" y="158" width="171" height="16" fill="var(--ink)"/>
-    <text class="t-body" x="0" y="200">WP5 · limits of screening</text>
+    <text class="t-body" x="0" y="200">Phase 7 · engineering evidence</text>
     <rect class="pop" style="--d:780ms" x="810" y="188" width="128" height="16" fill="var(--ink)"/>
     <text class="t-body" x="0" y="230">Documentation and writing</text>
     <rect class="pop" style="--d:860ms" x="242" y="218" width="696" height="16" fill="var(--ink)" fill-opacity=".14"/>
@@ -1469,18 +1694,18 @@ a.inline-link:hover { border-color: var(--accent); }
   <div class="wide">
     <ol class="years">
       <li class="hd"><span>Period</span><span>Main focus</span><span>Milestone</span></li>
-      <li><b>Year 1</b><span>Literature review; hydraulic reference assessment; scenario and data-split design; initial fixed-geometry surrogate</span><span class="ms">M1 · A documented reference and a feasible independent-testing protocol</span></li>
-      <li><b>Year 2</b><span>Hydraulic generalisation and uncertainty experiments; definition and implementation of the intervention family</span><span class="ms">M2 · RQ1 findings and a paired baseline/intervention dataset</span></li>
-      <li><b>Year 3</b><span>Held-out-design and combined-shift experiments; development of the adaptive-selection comparison</span><span class="ms">M3 · RQ2 findings and an executable matched-budget protocol</span></li>
-      <li><b>Year 4</b><span>Active-learning benchmarks; synthesis of reliability limits; thesis and dissemination</span><span class="ms">M4 · RQ3 findings and the integrated evaluation workflow</span></li>
+      <li><b>Year 1</b><span>Literature review; hydraulic reference (Phase 0); first reconnection designs and paired pilot (Phases 1–2)</span><span class="ms">M1 · A documented reference and an interpretable paired pilot</span></li>
+      <li><b>Year 2</b><span>Dataset and independent groups (Phase 3); hydraulic generalisation (Phase 4); preparation of design-conditioned tests</span><span class="ms">M2 · RQ1 findings and a paired baseline/intervention dataset</span></li>
+      <li><b>Year 3</b><span>Held-out-design and combined-shift experiments (Phase 5); development of the sampling comparison</span><span class="ms">M3 · RQ2 findings and an executable matched-budget protocol</span></li>
+      <li><b>Year 4</b><span>Interval and matched-budget benchmarks (Phase 6); engineering evidence (Phase 7); thesis and dissemination</span><span class="ms">M4 · RQ3 findings and the integrated evaluation workflow</span></li>
     </ol>
   </div>
 </div></section>
 
 <!-- 09 · REFERENCES + CONTACT -->
-<section class="unit" id="references"><div class="unit-head grid"><span class="lab mute"><b>09</b>References and contact</span><h2 class="unit-title">Selected references</h2><span class="lab mute cf">12 works</span></div>
+<section class="unit" id="references"><div class="unit-head grid"><span class="lab mute"><b>09</b>References and contact</span><h2 class="unit-title">Selected references</h2><span class="lab mute cf">21 works</span></div>
 <div class="unit-body grid">
-  <p class="refnote">References below support the background and experimental framing. They are not an exhaustive systematic review or proof that no related work exists.</p>
+  <p class="refnote">References below support the background, the experimental framing and the architecture panels ([13]–[21]). They are not an exhaustive systematic review or proof that no related work exists.</p>
   <ol class="refs">
     <li id="ref-1"><span class="rn">[1]</span><span>Fraehr, N., et al. (2024). Assessment of surrogate models for flood inundation: The physics-guided LSG model vs. state-of-the-art machine learning models. <i>Water Research</i>, 252, 121202. <a href="https://doi.org/10.1016/j.watres.2024.121202">doi.org/10.1016/j.watres.2024.121202</a></span></li>
     <li id="ref-2"><span class="rn">[2]</span><span>Chaudhary, P., et al. (2022). Flood uncertainty estimation using deep ensembles. <i>Water</i>, 14(19), 2980. <a href="https://doi.org/10.3390/w14192980">doi.org/10.3390/w14192980</a></span></li>
@@ -1494,6 +1719,15 @@ a.inline-link:hover { border-color: var(--accent); }
     <li id="ref-10"><span class="rn">[10]</span><span>Berends, K. D., Straatsma, M. W., Warmink, J. J., &amp; Hulscher, S. J. M. H. (2019). Uncertainty quantification of flood mitigation predictions and implications for interventions. <i>Natural Hazards and Earth System Sciences</i>, 19, 1737–1753. <a href="https://doi.org/10.5194/nhess-19-1737-2019">doi.org/10.5194/nhess-19-1737-2019</a></span></li>
     <li id="ref-11"><span class="rn">[11]</span><span>Gopakumar, V., et al. (2026). Uncertainty quantification of surrogate models using conformal prediction. <i>Machine Learning: Science and Technology</i>, 7, 015025. <a href="https://doi.org/10.1088/2632-2153/ae2e7b">doi.org/10.1088/2632-2153/ae2e7b</a></span></li>
     <li id="ref-12"><span class="rn">[12]</span><span>Sedighkia, M., Croke, B., &amp; Prinsley, R. (2026). Analysing uncertainty and sensitivity for riparian revegetation flood mitigation modelling in river networks. <i>Stochastic Environmental Research and Risk Assessment</i>, 40, Article 259. <a href="https://doi.org/10.1007/s00477-026-03395-9">doi.org/10.1007/s00477-026-03395-9</a></span></li>
+    <li id="ref-13"><span class="rn">[13]</span><span>Löwe, R., Böhm, J., Jensen, D. G., Leandro, J., &amp; Rasmussen, S. H. (2021). U-FLOOD – Topographic deep learning for predicting urban pluvial flood water depth. <i>Journal of Hydrology</i>, 603, 126898. <a href="https://doi.org/10.1016/j.jhydrol.2021.126898">doi.org/10.1016/j.jhydrol.2021.126898</a></span></li>
+    <li id="ref-14"><span class="rn">[14]</span><span>Guo, Z., Leitão, J. P., Simões, N. E., &amp; Moosavi, V. (2021). Data-driven flood emulation: Speeding up urban flood predictions by deep convolutional neural networks. <i>Journal of Flood Risk Management</i>, 14(1), e12684. <a href="https://doi.org/10.1111/jfr3.12684">doi.org/10.1111/jfr3.12684</a></span></li>
+    <li id="ref-15"><span class="rn">[15]</span><span>Herath, H. M. V. V., Marshall, L., Saha, A., Rasnayaka, S., &amp; Seneviratne, S. (2025). Subgrid informed neural networks for high-resolution flood mapping. <i>Journal of Hydrology</i>, 660, 133329. <a href="https://doi.org/10.1016/j.jhydrol.2025.133329">doi.org/10.1016/j.jhydrol.2025.133329</a></span></li>
+    <li id="ref-16"><span class="rn">[16]</span><span>Liu, X., &amp; Lai, Y. G. (2026). Physics-informed deep operator learning for computational hydraulics modeling. <i>arXiv preprint</i>, 2601.08086. <a href="https://arxiv.org/abs/2601.08086">arxiv.org/abs/2601.08086</a></span></li>
+    <li id="ref-17"><span class="rn">[17]</span><span>Behroozi, A., Lawson, K., &amp; Shen, C. (2026). Physically anchored multi-resolution neural operator framework for flood inundation prediction. <i>Hydrology and Earth System Sciences</i>, 30, 7345–7375. <a href="https://doi.org/10.5194/hess-30-7345-2026">doi.org/10.5194/hess-30-7345-2026</a></span></li>
+    <li id="ref-18"><span class="rn">[18]</span><span>Li, Z., Kovachki, N. B., Choy, C., et al. (2023). Geometry-informed neural operator for large-scale 3D PDEs. <i>Advances in Neural Information Processing Systems</i>, 36. <a href="https://arxiv.org/abs/2309.00583">arxiv.org/abs/2309.00583</a></span></li>
+    <li id="ref-19"><span class="rn">[19]</span><span>Pianforini, M., Dazzi, S., Pilzer, A., &amp; Vacondio, R. (2024). Real-time flood maps forecasting for dam-break scenarios with a transformer-based deep learning model. <i>Journal of Hydrology</i>, 635, 131169. <a href="https://doi.org/10.1016/j.jhydrol.2024.131169">doi.org/10.1016/j.jhydrol.2024.131169</a></span></li>
+    <li id="ref-20"><span class="rn">[20]</span><span>Neo, S. H., Seneviratne, S., Herath, H. M. V. V., Saha, A., Rasnayaka, S., &amp; Marshall, L. A. (2025). Flood-LDM: Generalizable latent diffusion models for rapid and accurate zero-shot high-resolution flood mapping. <i>arXiv preprint</i>, 2511.14033. <a href="https://arxiv.org/abs/2511.14033">arxiv.org/abs/2511.14033</a></span></li>
+    <li id="ref-21"><span class="rn">[21]</span><span>Lee, C.-C., Huang, L., Antolini, F., Garcia, M., Juan, A., Brody, S. D., &amp; Mostafavi, A. (2023). MaxFloodCast: Ensemble machine learning model for predicting peak inundation depth and decoding influencing features. <i>arXiv preprint</i>, 2308.06228. <a href="https://arxiv.org/abs/2308.06228">arxiv.org/abs/2308.06228</a></span></li>
   </ol>
 
   <div class="contact grid" id="contact">
@@ -1515,6 +1749,89 @@ a.inline-link:hover { border-color: var(--accent); }
 </div>
 
 <!-- ===================== MASTER'S THESIS PAGE (#thesis) ===================== -->
+<!-- architecture panels -->
+<dialog class="adlg" id="arch-unet" aria-labelledby="arch-unet-t"><div class="ad-in"><div class="ad-head"><div><span class="lab">Phases 4 and 5 · Primary spatial baseline</span><h3 id="arch-unet-t">Direct U-Net</h3><span class="achip base">Planned baseline · PyTorch prototype practice, not trained on Highwood</span></div><button type="button" class="ad-x" aria-label="Close panel">×</button></div>
+<h4>How it works</h4><div class="scroll-x"><svg class="fig unet-svg" viewBox="0 0 900 430" role="img" aria-label="Direct U-Net diagram. Terrain, terrain change and Manning’s roughness enter a spatial encoder with three levels. The flood hydrograph passes through descriptors or a Conv1D embedding and conditions the bottleneck. Skip connections join each encoder level to the decoder, which produces a maximum-depth map or a signed intervention-effect map."><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.6"/></marker><marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--accent)" stroke-width="1.6"/></marker></defs><text class="t-small" x="0" y="14">Spatial inputs</text><text class="t-small" x="232" y="14">Encoder</text><text class="t-small" x="522" y="14">Decoder</text><text class="t-small" x="724" y="14">Output</text><rect class="box" x="0" y="32" width="170" height="40" rx="3"/><text class="t-box " font-size="12.5" x="85.0" y="56.5" text-anchor="middle">Terrain</text><rect class="box" x="0" y="84" width="170" height="40" rx="3"/><text class="t-box " font-size="12.5" x="85.0" y="108.5" text-anchor="middle">Terrain change</text><rect class="box" x="0" y="136" width="170" height="40" rx="3"/><text class="t-box " font-size="12.5" x="85.0" y="160.5" text-anchor="middle">Manning’s roughness</text><path class="st" d="M170 52 H190 V156 H170 M170 104 H190"/><path class="st " d="M190 62 H228" marker-end="url(#ah)"/><rect class="box tint" x="232" y="36" width="120" height="52" rx="3"/><text class="t-box " font-size="12.5" x="292.0" y="66.5" text-anchor="middle">Level 1</text><rect class="box tint" x="252" y="122" width="100" height="48" rx="3"/><text class="t-box " font-size="12.5" x="302.0" y="150.5" text-anchor="middle">Level 2</text><rect class="box tint" x="272" y="204" width="80" height="44" rx="3"/><text class="t-box " font-size="12.5" x="312.0" y="230.5" text-anchor="middle">Level 3</text><rect class="box tint" x="522" y="36" width="120" height="52" rx="3"/><text class="t-box " font-size="12.5" x="582.0" y="66.5" text-anchor="middle">Level 1</text><rect class="box tint" x="522" y="122" width="100" height="48" rx="3"/><text class="t-box " font-size="12.5" x="572.0" y="150.5" text-anchor="middle">Level 2</text><rect class="box tint" x="522" y="204" width="80" height="44" rx="3"/><text class="t-box " font-size="12.5" x="562.0" y="230.5" text-anchor="middle">Level 3</text><path class="st " d="M312 88 V118" marker-end="url(#ah)"/><path class="st " d="M312 170 V200" marker-end="url(#ah)"/><path class="st " d="M312 248 V304 H368" marker-end="url(#ah)"/><path class="st " d="M506 304 H562 V252" marker-end="url(#ah)"/><path class="st " d="M562 204 V174" marker-end="url(#ah)"/><path class="st " d="M562 122 V92" marker-end="url(#ah)"/><path class="st acc dash" d="M352 62 H518" marker-end="url(#aha)"/><path class="st acc dash" d="M352 146 H518" marker-end="url(#aha)"/><path class="st acc dash" d="M352 226 H518" marker-end="url(#aha)"/><text class="t-cap t-acc" x="436" y="54" text-anchor="middle">skip connections</text><rect class="box fill" x="372" y="280" width="134" height="48" rx="3"/><text class="t-box t-white" font-size="12.5" x="439.0" y="308.5" text-anchor="middle">Bottleneck</text><text class="t-small" x="0" y="348">Hydraulic input</text><rect class="box" x="0" y="360" width="170" height="48" rx="3"/><text class="t-box " font-size="12.5" x="85.0" y="388.5" text-anchor="middle">Flood hydrograph</text><rect class="box acc" x="232" y="360" width="240" height="48" rx="3"/><text class="t-box " font-size="12.5" x="352.0" y="382.0" text-anchor="middle">Conv1D embedding</text><text class="t-cap" x="352.0" y="397.0" text-anchor="middle">or hydrograph descriptors</text><path class="st acc" d="M170 384 H228" marker-end="url(#aha)"/><path class="st acc" d="M439 360 V332" marker-end="url(#aha)"/><path class="st " d="M642 62 H720" marker-end="url(#ah)"/><rect class="box" x="724" y="36" width="170" height="52" rx="3"/><text class="t-box " font-size="12.5" x="809.0" y="60.0" text-anchor="middle">Maximum depth</text><text class="t-cap" x="809.0" y="75.0" text-anchor="middle">one map per geometry</text><path class="st" d="M680 62 V148"/><path class="st " d="M680 148 H720" marker-end="url(#ah)"/><rect class="box acc" x="724" y="122" width="170" height="52" rx="3"/><text class="t-box " font-size="12.5" x="809.0" y="146.0" text-anchor="middle">Signed effect map</text><text class="t-cap" x="809.0" y="161.0" text-anchor="middle">intervention − baseline</text><text class="t-cap" x="809" y="112" text-anchor="middle">or</text></svg></div><p class="figcap">Planned structure · schematic. Terrain and roughness enter as rasters. The hydrograph conditions the bottleneck.</p>
+<h4>Why it is considered</h4><p>An encoder–decoder with skip connections keeps local terrain detail while seeing the wider floodplain, which suits raster outputs such as maximum depth.</p><p>It is simple enough to interpret, so changes in input or design conditioning can be tested one at a time. Published studies predict maximum water depth rasters with this type of network, although mainly for urban pluvial flooding.</p>
+<h4>Planned benchmark</h4><ul class="ptasks"><li><b>Held-out events:</b> new hydrograph and roughness combinations within the sampled ranges, then explicitly extrapolative conditions.</li><li><b>Held-out designs:</b> whole reconnection designs kept out of training, model selection and interval calibration.</li><li><b>Near reconnection openings:</b> depth and effect errors reported separately in these areas, where flow paths are narrow and gradients are steep.</li><li><b>Hydrograph input:</b> peak discharge alone, descriptors, or the Conv1D embedding, with the spatial architecture held fixed.</li><li><b>Effect prediction:</b> direct prediction of the difference, or subtraction of two predicted maximum-depth maps.</li></ul>
+<h4>Status</h4><p>CNN and U-Net prototypes in PyTorch were written as practice. Training and benchmarking on Highwood simulations are planned and have not started.</p>
+<h4>When another model would be tested</h4><p>This is the planned starting point. It stays the baseline unless its errors near openings or under shifted regimes point to a specific limitation that another architecture addresses.</p>
+<h4>Role in comparisons</h4><p>It is the reference for every other model: same data groups, same test set, same metrics.</p>
+<h4>References</h4><ul class="adrefs"><li>[13] Löwe, R., Böhm, J., Jensen, D. G., Leandro, J., &amp; Rasmussen, S. H. (2021). U-FLOOD – Topographic deep learning for predicting urban pluvial flood water depth. <i>Journal of Hydrology</i>, 603, 126898. <a href="https://doi.org/10.1016/j.jhydrol.2021.126898">doi.org/10.1016/j.jhydrol.2021.126898</a></li><li>[14] Guo, Z., Leitão, J. P., Simões, N. E., &amp; Moosavi, V. (2021). Data-driven flood emulation: Speeding up urban flood predictions by deep convolutional neural networks. <i>Journal of Flood Risk Management</i>, 14(1), e12684. <a href="https://doi.org/10.1111/jfr3.12684">doi.org/10.1111/jfr3.12684</a></li></ul>
+</div></dialog>
+<dialog class="adlg" id="arch-xgb" aria-labelledby="arch-xgb-t"><div class="ad-in"><div class="ad-head"><div><span class="lab">Phase 4 · Lightweight cell-level depth comparator</span><h3 id="arch-xgb-t">Tweedie XGBoost</h3><span class="achip">Reviewed · not implemented</span></div><button type="button" class="ad-x" aria-label="Close panel">×</button></div>
+<div class="aflow"><ul><li>Cell features: elevation, distance to channel, roughness</li><li>Hydrograph descriptors</li></ul><span class="fa" aria-hidden="true">→</span><b>Boosted trees, Tweedie objective</b><span class="fa" aria-hidden="true">→</span><em>Maximum depth per cell</em></div>
+<h4>Why it is considered</h4><p>Depth is zero in dry cells and skewed in wet ones. A Tweedie objective is designed for that kind of distribution.</p><p>It trains quickly and gives a floor that a deeper model should clear.</p>
+
+<h4>What would justify testing it</h4><p>It is useful from the start. If it matches the U-Net within the sampled ranges, the case for a spatial network has to rest on extent, openings or shifted regimes.</p>
+<h4>Comparison with the baseline</h4><p>Same event groups and test set, compared on depth error, wet and dry classification, and training cost.</p>
+<h4>Reference</h4><ul class="adrefs"><li>[21] Lee, C.-C., Huang, L., Antolini, F., Garcia, M., Juan, A., Brody, S. D., &amp; Mostafavi, A. (2023). MaxFloodCast: Ensemble machine learning model for predicting peak inundation depth and decoding influencing features. <i>arXiv preprint</i>, 2308.06228. <a href="https://arxiv.org/abs/2308.06228">arxiv.org/abs/2308.06228</a></li></ul><p class="figcap">The cited study uses XGBoost for peak inundation depth with a squared-error objective. The Tweedie objective is this proposal’s variant.</p>
+</div></dialog>
+<dialog class="adlg" id="arch-lsg" aria-labelledby="arch-lsg-t"><div class="ad-in"><div class="ad-head"><div><span class="lab">Phase 4 · Low-fidelity simulation, spatial representation and Gaussian process</span><h3 id="arch-lsg-t">LSG</h3><span class="achip">Reviewed · not implemented</span></div><button type="button" class="ad-x" aria-label="Close panel">×</button></div>
+<div class="aflow"><ul><li>Low-fidelity simulation</li><li>Hydrograph</li></ul><span class="fa" aria-hidden="true">→</span><b>Spatial modes and Gaussian process</b><span class="fa" aria-hidden="true">→</span><em>High-fidelity depth or extent</em></div>
+<h4>Why it is considered</h4><p>The low-fidelity run carries the flood physics, so the statistical part only learns a correction.</p><p>A Gaussian process also returns a predictive variance.</p>
+<div class="asub"><h4>PCA with a Gaussian process</h4><p>A separate and simpler reduced-order comparator. Maximum-depth maps are compressed to a few spatial modes, and a Gaussian process predicts the mode coefficients from scenario descriptors. It needs no low-fidelity simulation. Wet and dry fronts that move between scenarios are its expected weak point. [<a class="cite" href="#ref-9">9</a>]</p></div>
+<h4>What would justify testing it</h4><p>Worth testing if a coarse HEC-RAS run is cheap and still routes water along the main flow paths.</p>
+<h4>Comparison with the baseline</h4><p>Same test regimes, with the cost of the low-fidelity runs counted in the budget.</p>
+<h4>References</h4><ul class="adrefs"><li>[1] Fraehr, N., et al. (2024). Assessment of surrogate models for flood inundation: The physics-guided LSG model vs. state-of-the-art machine learning models. <i>Water Research</i>, 252, 121202. <a href="https://doi.org/10.1016/j.watres.2024.121202">doi.org/10.1016/j.watres.2024.121202</a></li><li>[9] Jacquier, P., Abdedou, A., Delmas, V., &amp; Soulaïmani, A. (2021). Non-intrusive reduced-order modeling using uncertainty-aware Deep Neural Networks and Proper Orthogonal Decomposition: Application to flood modeling. <i>Journal of Computational Physics</i>, 424, 109854. <a href="https://doi.org/10.1016/j.jcp.2020.109854">doi.org/10.1016/j.jcp.2020.109854</a></li></ul>
+</div></dialog>
+<dialog class="adlg" id="arch-deeponet" aria-labelledby="arch-deeponet-t"><div class="ad-in"><div class="ad-head"><div><span class="lab">Phase 4 · Hydrograph and scenario inputs to a spatial field</span><h3 id="arch-deeponet-t">DeepONet / PI-DeepONet</h3><span class="achip">Reviewed · not implemented</span></div><button type="button" class="ad-x" aria-label="Close panel">×</button></div>
+<div class="aflow"><ul><li>Branch: hydrograph and scenario</li><li>Trunk: location x, y</li></ul><span class="fa" aria-hidden="true">→</span><b>Operator network, with optional shallow-water residual</b><span class="fa" aria-hidden="true">→</span><em>Depth at any queried location</em></div>
+<h4>Why it is considered</h4><p>It treats the hydrograph as a function, so the output can be queried at any point.</p><p>The physics-informed form adds shallow-water equations to the training loss, which may help outside the sampled ranges.</p>
+
+<h4>What would justify testing it</h4><p>Worth testing if the U-Net with a Conv1D encoder fails mainly on hydrograph shapes or magnitudes it has not seen.</p>
+<h4>Comparison with the baseline</h4><p>Same fixed geometry and extrapolative test set as the Phase 4 baseline.</p>
+<h4>Reference</h4><ul class="adrefs"><li>[16] Liu, X., &amp; Lai, Y. G. (2026). Physics-informed deep operator learning for computational hydraulics modeling. <i>arXiv preprint</i>, 2601.08086. <a href="https://arxiv.org/abs/2601.08086">arxiv.org/abs/2601.08086</a></li></ul>
+</div></dialog>
+<dialog class="adlg" id="arch-sgunet" aria-labelledby="arch-sgunet-t"><div class="ad-in"><div class="ad-head"><div><span class="lab">Phase 5 · Coarse HEC-RAS output and fine terrain to refined depth</span><h3 id="arch-sgunet-t">SGUnet</h3><span class="achip">Reviewed · not implemented</span></div><button type="button" class="ad-x" aria-label="Close panel">×</button></div>
+<div class="aflow"><ul><li>Coarse simulated depth</li><li>Fine terrain</li></ul><span class="fa" aria-hidden="true">→</span><b>Subgrid-informed U-Net corrector</b><span class="fa" aria-hidden="true">→</span><em>Refined depth</em></div>
+<h4>Why it is considered</h4><p>A coarse simulation supplies the large-scale flow, and the network adds fine detail from terrain.</p><p>Each new design is simulated coarsely, so the network does not have to infer its hydraulics from geometry alone.</p>
+
+<h4>What would justify testing it</h4><p>Worth testing if a coarse mesh still conveys water through the reconnection openings. If narrow paths are lost, the refinement starts from the wrong flow field.</p>
+<h4>Comparison with the baseline</h4><p>Same held-out designs, with special attention to openings and with coarse-run time included in the cost.</p>
+<h4>Reference</h4><ul class="adrefs"><li>[15] Herath, H. M. V. V., Marshall, L., Saha, A., Rasnayaka, S., &amp; Seneviratne, S. (2025). Subgrid informed neural networks for high-resolution flood mapping. <i>Journal of Hydrology</i>, 660, 133329. <a href="https://doi.org/10.1016/j.jhydrol.2025.133329">doi.org/10.1016/j.jhydrol.2025.133329</a></li></ul>
+</div></dialog>
+<dialog class="adlg" id="arch-gnn" aria-labelledby="arch-gnn-t"><div class="ad-in"><div class="ad-head"><div><span class="lab">Phase 5 · Mesh-based option for narrow flow paths, structures or openings</span><h3 id="arch-gnn-t">mSWE-GNN</h3><span class="achip">Reviewed · not implemented</span></div><button type="button" class="ad-x" aria-label="Close panel">×</button></div>
+<div class="aflow"><ul><li>Mesh cells and faces</li><li>Terrain, roughness, boundary inflow</li></ul><span class="fa" aria-hidden="true">→</span><b>Multi-scale graph network</b><span class="fa" aria-hidden="true">→</span><em>Depth and flow through time on the mesh</em></div>
+<h4>Why it is considered</h4><p>Message passing follows mesh connectivity, in the same way that water moves between cells.</p><p>Multi-scale versions have been tested across topographies and meshes.</p>
+
+<h4>What would justify testing it</h4><p>Worth testing if raster models show concentrated errors at openings, structures or narrow channels.</p>
+<h4>Comparison with the baseline</h4><p>Outputs mapped to the common grid and compared on the same held-out designs.</p>
+<h4>Reference</h4><ul class="adrefs"><li>[3] Bentivoglio, R., Isufi, E., Jonkman, S. N., &amp; Taormina, R. (2025). Multi-scale hydraulic graph neural networks for flood modelling. <i>Natural Hazards and Earth System Sciences</i>, 25, 335–351. <a href="https://doi.org/10.5194/nhess-25-335-2025">doi.org/10.5194/nhess-25-335-2025</a></li></ul>
+</div></dialog>
+<dialog class="adlg" id="arch-gino" aria-labelledby="arch-gino-t"><div class="ad-in"><div class="ad-head"><div><span class="lab">Phase 5 · Geometry-aware operator for held-out design comparisons</span><h3 id="arch-gino-t">GINO</h3><span class="achip">Reviewed · not implemented</span></div><button type="button" class="ad-x" aria-label="Close panel">×</button></div>
+<div class="aflow"><ul><li>Geometry as points and distance field</li><li>Scenario conditions</li></ul><span class="fa" aria-hidden="true">→</span><b>Graph and Fourier neural operator</b><span class="fa" aria-hidden="true">→</span><em>Field on the geometry</em></div>
+<h4>Why it is considered</h4><p>Geometry is an explicit input, which matches the central test of held-out designs.</p><p>It was developed for large three-dimensional problems with varying shapes. Its use for floodplain terrain would be an adaptation.</p>
+
+<h4>What would justify testing it</h4><p>Worth testing if design-conditioned U-Net errors grow with the distance between a held-out design and the training designs.</p>
+<h4>Comparison with the baseline</h4><p>Same held-out designs and 2 × 2 test matrix, with training-data needs reported.</p>
+<h4>Reference</h4><ul class="adrefs"><li>[18] Li, Z., Kovachki, N. B., Choy, C., et al. (2023). Geometry-informed neural operator for large-scale 3D PDEs. <i>Advances in Neural Information Processing Systems</i>, 36. <a href="https://arxiv.org/abs/2309.00583">arxiv.org/abs/2309.00583</a></li></ul>
+</div></dialog>
+<dialog class="adlg" id="arch-mrno" aria-labelledby="arch-mrno-t"><div class="ad-in"><div class="ad-head"><div><span class="lab">Phase 6 · Coarse-to-fine option for spatial and temporal fields</span><h3 id="arch-mrno-t">Multi-resolution neural operator</h3><span class="achip">Reviewed · not implemented</span></div><button type="button" class="ad-x" aria-label="Close panel">×</button></div>
+<div class="aflow"><ul><li>Forcing fields</li><li>Terrain at coarse and fine resolution</li></ul><span class="fa" aria-hidden="true">→</span><b>Coarse operator with local refinement</b><span class="fa" aria-hidden="true">→</span><em>Depth fields through time</em></div>
+<h4>Why it is considered</h4><p>It separates large-scale flood movement from local detail, which can reduce memory needs on large domains.</p><p>It predicts through time, so it could support arrival-time extensions.</p>
+
+<h4>What would justify testing it</h4><p>Worth testing if the full domain is too large for patch-based training, or if temporal fields become a core output.</p>
+<h4>Comparison with the baseline</h4><p>Maximum depth derived from its time series, on the same test set as the baseline.</p>
+<h4>Reference</h4><ul class="adrefs"><li>[17] Behroozi, A., Lawson, K., &amp; Shen, C. (2026). Physically anchored multi-resolution neural operator framework for flood inundation prediction. <i>Hydrology and Earth System Sciences</i>, 30, 7345–7375. <a href="https://doi.org/10.5194/hess-30-7345-2026">doi.org/10.5194/hess-30-7345-2026</a></li></ul>
+</div></dialog>
+<dialog class="adlg" id="arch-former" aria-labelledby="arch-former-t"><div class="ad-in"><div class="ad-head"><div><span class="lab">Phase 6 · Temporal forecasting option for depth sequences and arrival time</span><h3 id="arch-former-t">FloodSformer</h3><span class="achip">Reviewed · not implemented</span></div><button type="button" class="ad-x" aria-label="Close panel">×</button></div>
+<div class="aflow"><ul><li>Sequence of past depth maps</li></ul><span class="fa" aria-hidden="true">→</span><b>Transformer applied autoregressively</b><span class="fa" aria-hidden="true">→</span><em>Future depth maps</em></div>
+<h4>Why it is considered</h4><p>It is built for sequences of maps, so arrival time follows from its output.</p><p>It was demonstrated on dam-break scenarios, so its transfer to river floods would need its own test.</p>
+
+<h4>What would justify testing it</h4><p>Worth testing if arrival time is adopted as a target and enough saved time steps are available.</p>
+<h4>Comparison with the baseline</h4><p>Arrival-time error against HEC-RAS, plus maximum depth derived from the sequence.</p>
+<h4>Reference</h4><ul class="adrefs"><li>[19] Pianforini, M., Dazzi, S., Pilzer, A., &amp; Vacondio, R. (2024). Real-time flood maps forecasting for dam-break scenarios with a transformer-based deep learning model. <i>Journal of Hydrology</i>, 635, 131169. <a href="https://doi.org/10.1016/j.jhydrol.2024.131169">doi.org/10.1016/j.jhydrol.2024.131169</a></li></ul>
+</div></dialog>
+<dialog class="adlg" id="arch-diffusion" aria-labelledby="arch-diffusion-t"><div class="ad-in"><div class="ad-head"><div><span class="lab">Phase 6 · Later refinement comparator for sharp inundation boundaries</span><h3 id="arch-diffusion-t">Conditional diffusion</h3><span class="achip">Reviewed · not implemented</span></div><button type="button" class="ad-x" aria-label="Close panel">×</button></div>
+<div class="aflow"><ul><li>Coarse depth map</li><li>Terrain</li></ul><span class="fa" aria-hidden="true">→</span><b>Conditional denoising network</b><span class="fa" aria-hidden="true">→</span><em>Refined depth map, one or many samples</em></div>
+<h4>Why it is considered</h4><p>Regression networks tend to smooth wet and dry edges. A generative refinement step may recover sharper boundaries.</p><p>Sampling gives several plausible maps, although their spread would still need calibration.</p>
+
+<h4>What would justify testing it</h4><p>Worth testing if boundary errors dominate after the baseline is settled and sharper edges would change a design comparison.</p>
+<h4>Comparison with the baseline</h4><p>Extent and boundary metrics on the same test set, with sampling time included.</p>
+<h4>Reference</h4><ul class="adrefs"><li>[20] Neo, S. H., Seneviratne, S., Herath, H. M. V. V., Saha, A., Rasnayaka, S., &amp; Marshall, L. A. (2025). Flood-LDM: Generalizable latent diffusion models for rapid and accurate zero-shot high-resolution flood mapping. <i>arXiv preprint</i>, 2511.14033. <a href="https://arxiv.org/abs/2511.14033">arxiv.org/abs/2511.14033</a></li></ul>
+</div></dialog>
+
 <div class="view" id="view-thesis" hidden>
 <nav class="snav" aria-label="Thesis sections"><div class="snav-in"><a class="backbtn" href="#top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7 H2 M7 2 L2 7 L7 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Research</a><a class="snav-title" href="#thesis">Master’s thesis <span>·</span> Zayandeh-Rud</a><ol>
 <li><a class="lk" href="#thesis-overview" data-sec="thesis-overview"><i>01</i>Overview</a></li>
@@ -2256,6 +2573,37 @@ a.inline-link:hover { border-color: var(--accent); }
     }, { threshold: 0.18 });
     document.querySelectorAll('.anim').forEach(function (el) { io.observe(el); });
   }
+  // eight-phase roadmap: one content source, tabs with a preview on wide screens, accordion on narrow ones
+  var ptabs = [].slice.call(document.querySelectorAll('.ptab')), pprev = document.getElementById('pprev'), wide = window.matchMedia('(min-width: 901px)');
+  function panelOf(t) { return document.getElementById(t.getAttribute('aria-controls')); }
+  function setPhase(t, open) {
+    if (open && wide.matches) ptabs.forEach(function (o) { if (o !== t) { o.setAttribute('aria-expanded', 'false'); panelOf(o).hidden = true; } });
+    t.setAttribute('aria-expanded', String(open)); panelOf(t).hidden = !open;
+  }
+  function preview(t) { [].forEach.call(pprev.querySelectorAll('[data-k]'), function (p) { p.textContent = t.getAttribute('data-' + p.getAttribute('data-k')); }); }
+  function restPreview() { preview(ptabs.filter(function (t) { return t === document.activeElement; })[0] || ptabs.filter(function (t) { return t.getAttribute('aria-expanded') === 'true'; })[0] || ptabs[0]); }
+  ptabs.forEach(function (t) {
+    panelOf(t).hidden = true; t.setAttribute('aria-expanded', 'false');
+    t.addEventListener('click', function () { setPhase(t, t.getAttribute('aria-expanded') !== 'true'); preview(t); });
+    t.addEventListener('mouseenter', function () { preview(t); });
+    t.addEventListener('mouseleave', restPreview);
+    t.addEventListener('focus', function () { preview(t); });
+  });
+  if (ptabs.length) preview(ptabs[0]);
+  wide.addEventListener('change', function () { var o = ptabs.filter(function (t) { return t.getAttribute('aria-expanded') === 'true'; }); if (wide.matches && o.length > 1) setPhase(o[0], true); });
+  // architecture panels
+  function openArch(id) { var d = document.getElementById('arch-' + id); if (!d || !d.showModal || d.open) return; d.showModal(); d.scrollTop = 0; document.body.style.overflow = 'hidden'; }
+  document.querySelectorAll('[data-arch]').forEach(function (b) { b.addEventListener('click', function () { openArch(b.getAttribute('data-arch')); }); });
+  document.querySelectorAll('.adlg').forEach(function (d) {
+    d.addEventListener('close', function () { document.body.style.overflow = ''; if (location.hash === '#' + d.id) history.replaceState(null, '', '#architectures'); });
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.ad-x')) d.close(); });
+    d.querySelectorAll('a.cite').forEach(function (a) { a.addEventListener('click', function () { d.close(); }); });
+  });
+  // links such as #phase-4 or #arch-unet open the matching panel
+  function openFromHash(h) {
+    var m = /^phase-(\d)$/.exec(h); if (m) { setPhase(document.getElementById(h + '-tab'), true); restPreview(); return; }
+    if (h.indexOf('arch-') === 0) { var ix = document.getElementById('architectures'); if (ix) ix.scrollIntoView({ block: 'start', behavior: 'instant' }); openArch(h.slice(5)); }
+  }
   // views: research (default) and master's thesis (#thesis, #thesis-*); old #cv links go to the CV site
   var views = { r: document.getElementById('view-research'), t: document.getElementById('view-thesis') };
   var titles = { r: document.title, t: 'Sustaining Urban River Flow with Limited Water · Master’s thesis · Negin Arvanloo' };
@@ -2272,6 +2620,7 @@ a.inline-link:hover { border-color: var(--accent); }
     var how = switched ? 'instant' : 'smooth';
     if (el) { requestAnimationFrame(function () { el.scrollIntoView({ block: 'start', behavior: how }); }); }
     else if (switched || h === 'top' || h === 'thesis') { window.scrollTo({ top: 0, behavior: how }); requestAnimationFrame(function () { window.scrollTo({ top: 0, behavior: how }); }); }
+    openFromHash(h);
     upd();
   }
   // section highlighting in the sticky nav of the visible view
@@ -2307,13 +2656,6 @@ a.inline-link:hover { border-color: var(--accent); }
     b.addEventListener('click', function () { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); setIcon(); });
     v.addEventListener('play', setIcon); v.addEventListener('pause', setIcon);
   })();
-  // expand / collapse all work packages
-  var btn = document.getElementById('wpToggle');
-  if (btn) btn.addEventListener('click', function () {
-    var open = btn.getAttribute('aria-pressed') !== 'true';
-    document.querySelectorAll('#wplist details').forEach(function (d) { d.open = open; });
-    btn.setAttribute('aria-pressed', String(open)); btn.textContent = open ? 'Collapse all' : 'Expand all';
-  });
 })();
 </script>
 </body></html>
